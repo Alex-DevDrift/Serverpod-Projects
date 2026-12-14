@@ -23,7 +23,7 @@ Login, My Short Links (+ Create Link), Link Stats.
 
 ## How to Run
 ```powershell
-cd "D:\My Projects\ServerPod\url_shortener"
+cd url_shortener
 serverpod start
 ```
 

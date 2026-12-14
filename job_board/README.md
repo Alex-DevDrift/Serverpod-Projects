@@ -24,7 +24,7 @@ Login, Openings, My Applications, Moderation.
 
 ## How to Run
 ```powershell
-cd "D:\My Projects\ServerPod\job_board"
+cd job_board
 serverpod start
 ```
 

@@ -23,7 +23,7 @@ Login, Boards, Board View.
 
 ## How to Run
 ```powershell
-cd "D:\My Projects\ServerPod\team_kanban"
+cd team_kanban
 serverpod start
 ```
 

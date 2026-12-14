@@ -24,7 +24,7 @@ Login, Today, Habit Detail, Weekly View, Create Habit, Profile.
 
 ## How to Run
 ```powershell
-cd "D:\My Projects\ServerPod\habit_tracker"
+cd habit_tracker
 serverpod start
 ```
 

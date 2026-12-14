@@ -24,7 +24,7 @@ Login, Providers, Provider Slots, My Appointments, Provider Schedule.
 
 ## How to Run
 ```powershell
-cd "D:\My Projects\ServerPod\appointment_booking"
+cd appointment_booking
 serverpod start
 ```
 

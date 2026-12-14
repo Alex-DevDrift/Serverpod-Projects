@@ -24,7 +24,7 @@ Login, Expense Groups, Group Detail (Balances & History), Add Expense.
 
 ## How to Run
 ```powershell
-cd "D:\My Projects\ServerPod\expense_splitter"
+cd expense_splitter
 serverpod start
 ```
 

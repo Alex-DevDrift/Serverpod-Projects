@@ -27,7 +27,7 @@ Login, My Communities / Join / Create, Feed, Listing Detail, Create Listing, Sav
 
 ## How to Run
 ```powershell
-cd "D:\My Projects\ServerPod\community_exchange"
+cd community_exchange
 serverpod start
 ```
 

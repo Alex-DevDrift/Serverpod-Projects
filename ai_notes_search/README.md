@@ -13,6 +13,7 @@ Upload study or work notes (`.txt`, `.md`, or `.pdf` with extractable text), spl
 - Private per-user notes list and delete (deletes both document and chunks)
 - Ask questions and view grounded answer summary + cited source chunks with highlighted matching terms
 - Question search history (`QuestionLog`)
+- Optional **API Provider Setup** (`local` endpoints like Ollama or `external` OpenAI/Gemini-compatible APIs with user-supplied provider name & API key, masked in UI/responses)
 
 ## Screens
 - `SignInScreen`: Email sign-in card
@@ -21,29 +22,32 @@ Upload study or work notes (`.txt`, `.md`, or `.pdf` with extractable text), spl
   - **Upload**: Paste note text or import local file
   - **Ask**: Question input + Answer Summary + cited matching chunks
   - **History**: Past questions and summaries
+  - **Providers**: Configure local or external API provider name, base URL, model name, and API key
 
 ## Models
 - `UserProfile` (`authUserId`, `displayName`, `createdAt`)
 - `NoteDocument` (`ownerId`, `title`, `sourceType`, `rawText`, `chunkCount`, `createdAt`, `updatedAt`)
 - `NoteChunk` (`documentId`, `ownerId`, `chunkIndex`, `content`, `embeddingJson`, `tokenCount`)
 - `QuestionLog` (`ownerId`, `question`, `answerSummary`, `citedChunkIdsJson`, `createdAt`)
-- `SearchHit`, `AskResult` (response DTOs)
+- `ApiProviderConfig` (`ownerId`, `providerName`, `mode`, `baseUrl`, `modelName`, `apiKey`, `isActive`, `updatedAt`)
+- `SearchHit`, `AskResult`, `ApiProviderSummary` (response DTOs)
 
 ## Endpoints
 - `ProfileEndpoint`: `getOrCreateProfile`, `updateDisplayName`
 - `DocumentEndpoint`: `uploadNote`, `uploadPdfNote`, `listNotes`, `getNote`, `deleteNote`
 - `SearchEndpoint`: `search`, `ask`, `history`
+- `ProviderEndpoint`: `saveProvider`, `listProviders`, `setActiveProvider`, `deleteProvider`
 
 ## How to Run
 ```powershell
-cd "D:\My Projects\ServerPod\ai_notes_search"
+cd ai_notes_search
 serverpod start
 ```
 
 ## Verified vs UNVERIFIED
 - **Verified:**
   - `serverpod generate` and `serverpod create-migration`
-  - Server integration tests (`dart test` in `ai_notes_search_server`): owner isolation, cited search results, deletion removing chunks from search, and local PDF text extraction.
+  - Server integration tests (`dart test` in `ai_notes_search_server`): `4/4` passing (owner isolation, cited search results, deletion removing chunks from search, local PDF text extraction, and provider key masking + live HTTP API call).
   - Flutter widget tests (`flutter test --no-pub` in `ai_notes_search_flutter`)
 - **UNVERIFIED:**
   - `flutter run -d windows` (Windows Developer Mode is not enabled on this PC for plugin symlink builds)

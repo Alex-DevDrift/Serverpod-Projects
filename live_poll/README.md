@@ -24,7 +24,7 @@ Home, Create Poll, Join with Code, Voting & Live Results, Host Controls.
 
 ## How to Run
 ```powershell
-cd "D:\My Projects\ServerPod\live_poll"
+cd live_poll
 serverpod start
 ```
 

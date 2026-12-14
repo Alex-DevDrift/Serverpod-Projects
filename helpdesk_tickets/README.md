@@ -23,7 +23,7 @@ Login, My Tickets / Agent Queue, New Ticket, Ticket Detail + Comments.
 
 ## How to Run
 ```powershell
-cd "D:\My Projects\ServerPod\helpdesk_tickets"
+cd helpdesk_tickets
 serverpod start
 ```
 

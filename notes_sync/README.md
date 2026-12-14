@@ -30,12 +30,12 @@ Your notes are stored in a local PostgreSQL database via Serverpod and stay sync
 
 ## How to Run
 ```powershell
-cd "D:\My Projects\ServerPod\notes_sync"
+cd notes_sync
 serverpod start
 ```
 Or run the server and Flutter app separately:
 ```powershell
-cd "D:\My Projects\ServerPod\notes_sync\notes_sync_server"
+cd notes_sync/notes_sync_server
 dart bin/main.dart --apply-migrations
 ```
 

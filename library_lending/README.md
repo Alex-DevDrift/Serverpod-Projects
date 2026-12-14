@@ -23,7 +23,7 @@ Login, Catalogue, My Borrowings, Librarian Desk.
 
 ## How to Run
 ```powershell
-cd "D:\My Projects\ServerPod\library_lending"
+cd library_lending
 serverpod start
 ```
 

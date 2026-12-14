@@ -26,7 +26,7 @@ Login, My Files (+ Upload), Share Settings & Audit Log.
 
 ## How to Run
 ```powershell
-cd "D:\My Projects\ServerPod\secure_file_vault"
+cd secure_file_vault
 serverpod start
 ```
 

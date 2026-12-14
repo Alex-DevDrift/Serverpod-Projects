@@ -24,7 +24,7 @@ Login, Upcoming Events, Create Event, My RSVPs, Profile.
 
 ## How to Run
 ```powershell
-cd "D:\My Projects\ServerPod\club_events"
+cd club_events
 serverpod start
 ```
 

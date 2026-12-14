@@ -23,7 +23,7 @@ Participant Check-In, Login (Organiser), Sessions, Live Session + Export.
 
 ## How to Run
 ```powershell
-cd "D:\My Projects\ServerPod\attendance_checkin"
+cd attendance_checkin
 serverpod start
 ```
 
