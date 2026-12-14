@@ -1,0 +1,4 @@
+class: GroupBalancesSummary
+fields:
+  balances: List<MemberBalance>
+  transfers: List<SimplifiedTransfer>

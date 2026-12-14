@@ -1,0 +1,10 @@
+class: ExpenseShare
+table: expense_share
+fields:
+  expenseId: int
+  userId: String
+  shareCents: int
+indexes:
+  expense_share_unique_idx:
+    fields: expenseId, userId
+    unique: true

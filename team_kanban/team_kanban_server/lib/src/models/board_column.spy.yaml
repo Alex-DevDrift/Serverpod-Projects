@@ -1,0 +1,9 @@
+class: BoardColumn
+table: board_column
+fields:
+  boardId: int
+  title: String
+  sortOrder: int
+indexes:
+  board_column_board_idx:
+    fields: boardId, sortOrder

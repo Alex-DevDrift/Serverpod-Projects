@@ -1,0 +1,5 @@
+class: TimeSlot
+fields:
+  startsAt: DateTime
+  endsAt: DateTime
+  available: bool

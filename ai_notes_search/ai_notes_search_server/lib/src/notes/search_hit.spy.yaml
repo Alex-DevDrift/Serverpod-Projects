@@ -1,0 +1,9 @@
+class: SearchHit
+fields:
+  documentId: int
+  documentTitle: String
+  chunkId: int
+  chunkIndex: int
+  content: String
+  score: double
+  matchedTerms: List<String>

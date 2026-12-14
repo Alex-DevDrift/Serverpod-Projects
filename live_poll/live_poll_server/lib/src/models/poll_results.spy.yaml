@@ -1,0 +1,5 @@
+class: PollResults
+fields:
+  poll: Poll
+  options: List<PollOption>
+  totalVotes: int

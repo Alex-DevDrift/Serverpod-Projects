@@ -1,0 +1,11 @@
+name: _
+publish_to: none
+
+environment:
+  sdk: '^3.12.2'
+
+workspace:
+  - ai_notes_search_client
+  - ai_notes_search_server
+  - ai_notes_search_flutter
+

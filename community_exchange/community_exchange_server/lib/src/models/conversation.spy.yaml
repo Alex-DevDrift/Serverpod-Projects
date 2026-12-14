@@ -1,0 +1,18 @@
+class: Conversation
+table: conversation
+fields:
+  communityId: int
+  listingId: int
+  initiatorId: String
+  ownerId: String
+  claimStatus: String
+  claimAnswer: String?
+  blockedByUserId: String?
+  createdAt: DateTime
+  updatedAt: DateTime
+indexes:
+  conversation_unique_idx:
+    fields: listingId, initiatorId
+    unique: true
+  conversation_community_idx:
+    fields: communityId

@@ -1,0 +1,44 @@
+services:
+  # Development services
+  postgres:
+    image: ghcr.io/serverpod/postgres:16
+    ports:
+      - "8090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: community_exchange
+      POSTGRES_PASSWORD: "USY9tZe_sHiN6KisiBF5trSWZJUxi5JH"
+    volumes:
+      - community_exchange_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:6.2.6
+    ports:
+      - "8091:6379"
+    command: redis-server --requirepass "8VGX8ssTyVG0iEGMSc9NhRcq0mBtLTdp"
+    environment:
+      - REDIS_REPLICATION_MODE=master
+
+  # Test services
+  postgres_test:
+    image: ghcr.io/serverpod/postgres:16
+    ports:
+      - "9090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: community_exchange_test
+      POSTGRES_PASSWORD: "LEz88GZvjwCRM1zuFt0uw728jLoDgZnL"
+    volumes:
+      - community_exchange_test_data:/var/lib/postgresql/data
+
+  redis_test:
+    image: redis:6.2.6
+    ports:
+      - "9091:6379"
+    command: redis-server --requirepass "w_JIQiB38YSJXXwDYaQNwH8zxj7I1Oa7"
+    environment:
+      - REDIS_REPLICATION_MODE=master
+
+volumes:
+  community_exchange_data:
+  community_exchange_test_data:

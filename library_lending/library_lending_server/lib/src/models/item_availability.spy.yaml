@@ -1,0 +1,5 @@
+class: ItemAvailability
+fields:
+  item: Item
+  availableCopies: int
+  activeLoans: int

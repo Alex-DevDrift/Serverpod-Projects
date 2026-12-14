@@ -1,0 +1,11 @@
+class: QuestionLog
+table: question_log
+fields:
+  ownerId: UuidValue
+  question: String
+  answerSummary: String
+  citedChunkIdsJson: String
+  createdAt: DateTime
+indexes:
+  question_log_owner_idx:
+    fields: ownerId, createdAt

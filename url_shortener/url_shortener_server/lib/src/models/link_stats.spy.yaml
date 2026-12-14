@@ -1,0 +1,5 @@
+class: LinkStats
+fields:
+  link: ShortLink
+  totalClicks: int
+  dailyCounts: List<DailyClickCount>

@@ -1,0 +1,14 @@
+class: NoteChunk
+table: note_chunk
+fields:
+  documentId: int, relation(parent=note_document, onDelete=Cascade)
+  ownerId: UuidValue
+  chunkIndex: int
+  content: String
+  embeddingJson: String
+  tokenCount: int
+indexes:
+  note_chunk_doc_idx:
+    fields: documentId, chunkIndex
+  note_chunk_owner_idx:
+    fields: ownerId

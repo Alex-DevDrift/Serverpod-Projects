@@ -1,0 +1,4 @@
+type: server
+
+client_package_path: ../secure_file_vault_client
+server_test_tools_path: test/integration/test_tools

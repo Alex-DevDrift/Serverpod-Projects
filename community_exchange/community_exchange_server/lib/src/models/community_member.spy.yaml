@@ -1,0 +1,14 @@
+class: CommunityMember
+table: community_member
+fields:
+  communityId: int
+  userId: String
+  role: String
+  status: String
+  joinedAt: DateTime
+indexes:
+  community_member_unique_idx:
+    fields: communityId, userId
+    unique: true
+  community_member_user_idx:
+    fields: userId

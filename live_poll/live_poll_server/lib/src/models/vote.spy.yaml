@@ -1,0 +1,11 @@
+class: Vote
+table: vote
+fields:
+  pollId: int
+  participantId: int
+  optionId: int
+  createdAt: DateTime
+indexes:
+  vote_unique_participant_idx:
+    fields: pollId, participantId
+    unique: true

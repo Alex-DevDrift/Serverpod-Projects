@@ -1,0 +1,16 @@
+class: Appointment
+table: appointment
+fields:
+  providerId: int
+  userId: String
+  startsAt: DateTime
+  endsAt: DateTime
+  status: String
+  notes: String
+  createdAt: DateTime
+  updatedAt: DateTime
+indexes:
+  appointment_provider_time_idx:
+    fields: providerId, startsAt, status
+  appointment_user_idx:
+    fields: userId, startsAt

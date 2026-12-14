@@ -1,0 +1,12 @@
+class: Provider
+table: provider
+fields:
+  userId: String
+  displayName: String
+  specialty: String
+  locationZone: String
+  createdAt: DateTime
+indexes:
+  provider_user_idx:
+    fields: userId
+    unique: true

@@ -1,0 +1,3 @@
+class: EventReminderPayload
+fields:
+  eventId: int

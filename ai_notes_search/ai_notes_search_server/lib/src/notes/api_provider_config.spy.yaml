@@ -1,0 +1,14 @@
+class: ApiProviderConfig
+table: api_provider_config
+fields:
+  ownerId: UuidValue
+  providerName: String
+  mode: String
+  baseUrl: String
+  modelName: String
+  apiKey: String
+  isActive: bool
+  updatedAt: DateTime
+indexes:
+  api_provider_owner_idx:
+    fields: ownerId, updatedAt

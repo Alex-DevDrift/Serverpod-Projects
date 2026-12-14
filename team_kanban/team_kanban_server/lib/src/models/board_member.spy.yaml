@@ -1,0 +1,13 @@
+class: BoardMember
+table: board_member
+fields:
+  boardId: int
+  userId: String
+  role: String
+  joinedAt: DateTime
+indexes:
+  board_member_unique_idx:
+    fields: boardId, userId
+    unique: true
+  board_member_user_idx:
+    fields: userId

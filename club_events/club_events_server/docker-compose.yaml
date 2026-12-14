@@ -1,0 +1,44 @@
+services:
+  # Development services
+  postgres:
+    image: ghcr.io/serverpod/postgres:16
+    ports:
+      - "8090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: club_events
+      POSTGRES_PASSWORD: "qXvhgw7jFmKLFgLkgQsx9oaLKl6Ogqpr"
+    volumes:
+      - club_events_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:6.2.6
+    ports:
+      - "8091:6379"
+    command: redis-server --requirepass "Hh6CqPIoTDJe8aNX384pneM5-HBa7Z7-"
+    environment:
+      - REDIS_REPLICATION_MODE=master
+
+  # Test services
+  postgres_test:
+    image: ghcr.io/serverpod/postgres:16
+    ports:
+      - "9090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: club_events_test
+      POSTGRES_PASSWORD: "wGhwpg4futSvCMUTO60Mgj2UdbCOmNfI"
+    volumes:
+      - club_events_test_data:/var/lib/postgresql/data
+
+  redis_test:
+    image: redis:6.2.6
+    ports:
+      - "9091:6379"
+    command: redis-server --requirepass "pCT7LR_bs2EOr0X1JIJu0iftXGvbhAWX"
+    environment:
+      - REDIS_REPLICATION_MODE=master
+
+volumes:
+  club_events_data:
+  club_events_test_data:

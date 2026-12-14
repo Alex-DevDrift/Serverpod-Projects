@@ -1,0 +1,7 @@
+class: SimplifiedTransfer
+fields:
+  fromUserId: String
+  fromName: String
+  toUserId: String
+  toName: String
+  amountCents: int

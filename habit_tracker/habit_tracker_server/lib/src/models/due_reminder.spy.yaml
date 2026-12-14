@@ -1,0 +1,12 @@
+class: DueReminder
+table: due_reminder
+fields:
+  ownerId: String
+  habitId: int
+  habitName: String
+  message: String
+  dueAt: DateTime
+  dismissed: bool
+indexes:
+  due_reminder_owner_idx:
+    fields: ownerId, dismissed

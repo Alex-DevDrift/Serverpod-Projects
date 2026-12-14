@@ -1,0 +1,15 @@
+class: BoardCard
+table: board_card
+fields:
+  boardId: int
+  columnId: int
+  title: String
+  description: String
+  assigneeId: String?
+  dueDate: DateTime?
+  sortOrder: int
+  createdAt: DateTime
+  updatedAt: DateTime
+indexes:
+  board_card_col_idx:
+    fields: boardId, columnId, sortOrder

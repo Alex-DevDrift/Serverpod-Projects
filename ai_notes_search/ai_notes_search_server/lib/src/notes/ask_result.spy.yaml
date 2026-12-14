@@ -1,0 +1,7 @@
+class: AskResult
+fields:
+  question: String
+  answerSummary: String
+  mode: String
+  hits: List<SearchHit>
+  loggedAt: DateTime

@@ -1,0 +1,7 @@
+class: HabitStreakSummary
+fields:
+  habit: Habit
+  doneToday: bool
+  currentStreak: int
+  bestStreak: int
+  recentDays: List<CheckIn>

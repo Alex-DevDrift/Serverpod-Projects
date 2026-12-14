@@ -1,0 +1,11 @@
+name: _
+publish_to: none
+
+environment:
+  sdk: '^3.12.2'
+
+workspace:
+  - appointment_booking_client
+  - appointment_booking_server
+  - appointment_booking_flutter
+

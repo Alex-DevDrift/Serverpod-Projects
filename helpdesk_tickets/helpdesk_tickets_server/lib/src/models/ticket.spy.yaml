@@ -1,0 +1,19 @@
+class: Ticket
+table: ticket
+fields:
+  requesterId: String
+  assigneeId: String?
+  category: String
+  priority: String
+  title: String
+  description: String
+  status: String
+  photoMimeType: String?
+  photoBytes: ByteData?
+  createdAt: DateTime
+  updatedAt: DateTime
+indexes:
+  ticket_requester_idx:
+    fields: requesterId, status
+  ticket_status_idx:
+    fields: status, priority

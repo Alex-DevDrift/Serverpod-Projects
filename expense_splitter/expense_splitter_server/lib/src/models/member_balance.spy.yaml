@@ -1,0 +1,5 @@
+class: MemberBalance
+fields:
+  userId: String
+  displayName: String
+  netCents: int

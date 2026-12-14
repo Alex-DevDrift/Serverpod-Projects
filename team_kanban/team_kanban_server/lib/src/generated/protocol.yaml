@@ -1,0 +1,32 @@
+emailIdp:
+  - startOtpLogin:
+  - verifyOtpLoginCode:
+  - finishOtpLogin:
+  - finishOtpRegistration:
+  - login:
+  - startRegistration:
+  - verifyRegistrationCode:
+  - finishRegistration:
+  - startPasswordReset:
+  - verifyPasswordResetCode:
+  - finishPasswordReset:
+  - hasAccount:
+jwtRefresh:
+  - refreshAccessToken:
+board:
+  - createBoard:
+  - joinByInviteCode:
+  - myBoards:
+  - addColumn:
+  - getSnapshot:
+  - streamBoard:
+card:
+  - createCard:
+  - moveCard:
+  - addComment:
+  - listComments:
+profile:
+  - getProfile:
+  - updateProfile:
+greeting:
+  - hello:

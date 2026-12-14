@@ -1,0 +1,12 @@
+class: Habit
+table: habit
+fields:
+  ownerId: String
+  name: String
+  target: String
+  reminderTime: String?
+  createdAt: DateTime
+  updatedAt: DateTime
+indexes:
+  habit_owner_idx:
+    fields: ownerId

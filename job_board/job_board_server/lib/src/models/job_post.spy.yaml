@@ -1,0 +1,17 @@
+class: JobPost
+table: job_post
+fields:
+  employerId: String
+  title: String
+  company: String
+  jobType: String
+  location: String
+  description: String
+  deadline: DateTime
+  status: String
+  createdAt: DateTime
+indexes:
+  job_post_status_deadline_idx:
+    fields: status, deadline
+  job_post_employer_idx:
+    fields: employerId

@@ -1,0 +1,12 @@
+class: EventReminder
+table: event_reminder
+fields:
+  eventId: int
+  userId: String
+  eventTitle: String
+  message: String
+  dueAt: DateTime
+  dismissed: bool
+indexes:
+  event_reminder_user_idx:
+    fields: userId, dismissed

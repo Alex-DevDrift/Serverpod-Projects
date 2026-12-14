@@ -1,0 +1,31 @@
+emailIdp:
+  - startOtpLogin:
+  - verifyOtpLoginCode:
+  - finishOtpLogin:
+  - finishOtpRegistration:
+  - login:
+  - startRegistration:
+  - verifyRegistrationCode:
+  - finishRegistration:
+  - startPasswordReset:
+  - verifyPasswordResetCode:
+  - finishPasswordReset:
+  - hasAccount:
+jwtRefresh:
+  - refreshAccessToken:
+expense:
+  - create:
+  - list:
+  - balances:
+  - settle:
+  - listSettlements:
+group:
+  - createGroup:
+  - joinByInviteCode:
+  - myGroups:
+  - listMembers:
+profile:
+  - getProfile:
+  - updateProfile:
+greeting:
+  - hello:

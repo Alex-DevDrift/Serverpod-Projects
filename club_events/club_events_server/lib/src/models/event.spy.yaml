@@ -1,0 +1,18 @@
+class: Event
+table: event
+fields:
+  organiserId: String
+  title: String
+  description: String
+  venueZone: String
+  startsAt: DateTime
+  endsAt: DateTime
+  capacity: int
+  photoMimeType: String?
+  photoBytes: ByteData?
+  createdAt: DateTime
+indexes:
+  event_starts_idx:
+    fields: startsAt
+  event_organiser_idx:
+    fields: organiserId

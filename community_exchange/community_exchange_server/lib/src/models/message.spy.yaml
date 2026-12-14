@@ -1,0 +1,10 @@
+class: Message
+table: message
+fields:
+  conversationId: int
+  senderId: String
+  body: String
+  createdAt: DateTime
+indexes:
+  message_conversation_idx:
+    fields: conversationId, createdAt

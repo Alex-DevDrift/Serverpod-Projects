@@ -1,0 +1,8 @@
+class: Click
+table: click
+fields:
+  linkId: int
+  clickedAt: DateTime
+indexes:
+  click_link_idx:
+    fields: linkId, clickedAt

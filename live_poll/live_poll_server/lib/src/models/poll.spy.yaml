@@ -1,0 +1,14 @@
+class: Poll
+table: poll
+fields:
+  question: String
+  code: String
+  hostSecret: String
+  status: String
+  isQuiz: bool
+  correctOptionId: int?
+  createdAt: DateTime
+indexes:
+  poll_code_idx:
+    fields: code
+    unique: true

@@ -1,0 +1,15 @@
+class: ShareLink
+table: share_link
+fields:
+  fileId: int
+  ownerId: String
+  tokenHash: String
+  expiresAt: DateTime
+  revokedAt: DateTime?
+  createdAt: DateTime
+indexes:
+  share_link_hash_idx:
+    fields: tokenHash
+    unique: true
+  share_link_file_idx:
+    fields: fileId, createdAt

@@ -1,0 +1,12 @@
+class: VaultFile
+table: vault_file
+fields:
+  ownerId: String
+  fileName: String
+  mimeType: String
+  sizeBytes: int
+  bytes: ByteData
+  createdAt: DateTime
+indexes:
+  vault_file_owner_idx:
+    fields: ownerId, createdAt

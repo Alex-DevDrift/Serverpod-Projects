@@ -1,0 +1,4 @@
+class: CreatedShareLink
+fields:
+  shareLink: ShareLink
+  rawToken: String

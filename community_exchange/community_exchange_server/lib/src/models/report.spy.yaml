@@ -1,0 +1,13 @@
+class: Report
+table: report
+fields:
+  communityId: int
+  reporterId: String
+  targetType: String
+  targetId: String
+  reason: String
+  status: String
+  createdAt: DateTime
+indexes:
+  report_community_status_idx:
+    fields: communityId, status

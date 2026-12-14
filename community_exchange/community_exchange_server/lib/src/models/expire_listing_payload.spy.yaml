@@ -1,0 +1,3 @@
+class: ExpireListingPayload
+fields:
+  listingId: int

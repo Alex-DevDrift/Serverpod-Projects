@@ -1,0 +1,44 @@
+services:
+  # Development services
+  postgres:
+    image: ghcr.io/serverpod/postgres:16
+    ports:
+      - "8090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: helpdesk_tickets
+      POSTGRES_PASSWORD: "OMw3OI1oBJOpJwLbLXpyJG-jxwqec7bn"
+    volumes:
+      - helpdesk_tickets_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:6.2.6
+    ports:
+      - "8091:6379"
+    command: redis-server --requirepass "e48Usv3XBewaryU2ln_IkFdrO22TEjCX"
+    environment:
+      - REDIS_REPLICATION_MODE=master
+
+  # Test services
+  postgres_test:
+    image: ghcr.io/serverpod/postgres:16
+    ports:
+      - "9090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: helpdesk_tickets_test
+      POSTGRES_PASSWORD: "3lDyvoj3gEZVuD9inS0PloxtALVW5PFc"
+    volumes:
+      - helpdesk_tickets_test_data:/var/lib/postgresql/data
+
+  redis_test:
+    image: redis:6.2.6
+    ports:
+      - "9091:6379"
+    command: redis-server --requirepass "hX3M61-YK8KC_OIR0EaoA9X-5TgzXgVc"
+    environment:
+      - REDIS_REPLICATION_MODE=master
+
+volumes:
+  helpdesk_tickets_data:
+  helpdesk_tickets_test_data:

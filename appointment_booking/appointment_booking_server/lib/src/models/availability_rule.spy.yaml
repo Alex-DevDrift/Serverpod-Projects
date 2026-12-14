@@ -1,0 +1,11 @@
+class: AvailabilityRule
+table: availability_rule
+fields:
+  providerId: int
+  weekday: int
+  startMinute: int
+  endMinute: int
+  slotMinutes: int
+indexes:
+  availability_provider_day_idx:
+    fields: providerId, weekday

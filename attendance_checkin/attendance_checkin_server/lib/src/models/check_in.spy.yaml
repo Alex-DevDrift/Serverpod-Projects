@@ -1,0 +1,11 @@
+class: CheckIn
+table: check_in
+fields:
+  sessionId: int
+  participantId: String
+  participantName: String
+  checkedInAt: DateTime
+indexes:
+  check_in_unique_idx:
+    fields: sessionId, participantId
+    unique: true

@@ -1,0 +1,13 @@
+class: NoteDocument
+table: note_document
+fields:
+  ownerId: UuidValue
+  title: String
+  sourceType: String
+  rawText: String
+  chunkCount: int
+  createdAt: DateTime
+  updatedAt: DateTime
+indexes:
+  note_document_owner_idx:
+    fields: ownerId, createdAt

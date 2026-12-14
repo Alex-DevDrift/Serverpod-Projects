@@ -1,0 +1,15 @@
+class: Application
+table: application
+fields:
+  jobPostId: int
+  candidateId: String
+  coverNote: String
+  status: String
+  createdAt: DateTime
+  updatedAt: DateTime
+indexes:
+  application_unique_idx:
+    fields: jobPostId, candidateId
+    unique: true
+  application_candidate_idx:
+    fields: candidateId

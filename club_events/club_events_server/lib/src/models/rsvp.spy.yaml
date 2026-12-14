@@ -1,0 +1,14 @@
+class: Rsvp
+table: rsvp
+fields:
+  eventId: int
+  userId: String
+  status: String
+  createdAt: DateTime
+  updatedAt: DateTime
+indexes:
+  rsvp_unique_idx:
+    fields: eventId, userId
+    unique: true
+  rsvp_event_status_idx:
+    fields: eventId, status, createdAt

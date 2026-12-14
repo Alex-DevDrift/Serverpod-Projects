@@ -1,0 +1,28 @@
+emailIdp:
+  - startOtpLogin:
+  - verifyOtpLoginCode:
+  - finishOtpLogin:
+  - finishOtpRegistration:
+  - login:
+  - startRegistration:
+  - verifyRegistrationCode:
+  - finishRegistration:
+  - startPasswordReset:
+  - verifyPasswordResetCode:
+  - finishPasswordReset:
+  - hasAccount:
+jwtRefresh:
+  - refreshAccessToken:
+item:
+  - create:
+  - list:
+loan:
+  - issue:
+  - returnItem:
+  - myLoans:
+  - overdue:
+profile:
+  - getProfile:
+  - updateProfile:
+greeting:
+  - hello:

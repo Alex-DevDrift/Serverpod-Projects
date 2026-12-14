@@ -1,0 +1,11 @@
+class: Participant
+table: participant
+fields:
+  pollId: int
+  participantToken: String
+  displayName: String
+  joinedAt: DateTime
+indexes:
+  participant_token_idx:
+    fields: pollId, participantToken
+    unique: true

@@ -1,0 +1,11 @@
+class: ApiProviderSummary
+fields:
+  id: int?
+  providerName: String
+  mode: String
+  baseUrl: String
+  modelName: String
+  hasApiKey: bool
+  maskedApiKey: String
+  isActive: bool
+  updatedAt: DateTime

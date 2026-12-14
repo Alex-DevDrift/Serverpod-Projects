@@ -1,0 +1,4 @@
+class: TicketDetail
+fields:
+  ticket: Ticket
+  comments: List<TicketComment>

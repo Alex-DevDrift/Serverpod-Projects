@@ -1,0 +1,12 @@
+class: Board
+table: board
+fields:
+  name: String
+  description: String
+  inviteCode: String
+  ownerId: String
+  createdAt: DateTime
+indexes:
+  board_invite_idx:
+    fields: inviteCode
+    unique: true

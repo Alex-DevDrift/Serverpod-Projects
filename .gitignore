@@ -1,0 +1,11 @@
+.dart_tool/
+**/build/
+**/.dart_tool/
+**/.flutter-plugins-dependencies
+**/ephemeral/
+*.log
+*.iml
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

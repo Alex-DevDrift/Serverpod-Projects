@@ -1,0 +1,12 @@
+class: Expense
+table: expense
+fields:
+  groupId: int
+  payerId: String
+  title: String
+  amountCents: int
+  splitType: String
+  createdAt: DateTime
+indexes:
+  expense_group_idx:
+    fields: groupId, createdAt

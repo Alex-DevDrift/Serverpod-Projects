@@ -1,0 +1,15 @@
+class: ResumeFile
+table: resume_file
+fields:
+  applicationId: int
+  candidateId: String
+  employerId: String
+  fileName: String
+  mimeType: String
+  sizeBytes: int
+  bytes: ByteData
+  createdAt: DateTime
+indexes:
+  resume_file_app_idx:
+    fields: applicationId
+    unique: true

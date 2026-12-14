@@ -1,0 +1,4 @@
+class: DailyClickCount
+fields:
+  dateYmd: String
+  count: int

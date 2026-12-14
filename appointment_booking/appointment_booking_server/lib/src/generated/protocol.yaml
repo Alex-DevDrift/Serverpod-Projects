@@ -1,0 +1,34 @@
+emailIdp:
+  - startOtpLogin:
+  - verifyOtpLoginCode:
+  - finishOtpLogin:
+  - finishOtpRegistration:
+  - login:
+  - startRegistration:
+  - verifyRegistrationCode:
+  - finishRegistration:
+  - startPasswordReset:
+  - verifyPasswordResetCode:
+  - finishPasswordReset:
+  - hasAccount:
+jwtRefresh:
+  - refreshAccessToken:
+appointment:
+  - slots:
+  - book:
+  - cancel:
+  - reschedule:
+  - myAppointments:
+  - providerSchedule:
+  - listReminders:
+  - dismissReminder:
+profile:
+  - getProfile:
+  - updateProfile:
+provider:
+  - upsertProvider:
+  - listProviders:
+  - addAvailabilityRule:
+  - listRules:
+greeting:
+  - hello:

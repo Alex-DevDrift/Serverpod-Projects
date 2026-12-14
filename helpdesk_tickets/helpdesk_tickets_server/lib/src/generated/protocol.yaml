@@ -1,0 +1,28 @@
+emailIdp:
+  - startOtpLogin:
+  - verifyOtpLoginCode:
+  - finishOtpLogin:
+  - finishOtpRegistration:
+  - login:
+  - startRegistration:
+  - verifyRegistrationCode:
+  - finishRegistration:
+  - startPasswordReset:
+  - verifyPasswordResetCode:
+  - finishPasswordReset:
+  - hasAccount:
+jwtRefresh:
+  - refreshAccessToken:
+profile:
+  - getProfile:
+  - updateProfile:
+ticket:
+  - create:
+  - list:
+  - getDetail:
+  - assign:
+  - setStatus:
+  - comment:
+  - streamComments:
+greeting:
+  - hello:

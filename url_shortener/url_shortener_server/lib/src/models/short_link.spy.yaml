@@ -1,0 +1,14 @@
+class: ShortLink
+table: short_link
+fields:
+  slug: String
+  targetUrl: String
+  ownerId: String
+  isActive: bool
+  createdAt: DateTime
+indexes:
+  short_link_slug_idx:
+    fields: slug
+    unique: true
+  short_link_owner_idx:
+    fields: ownerId, createdAt

@@ -1,0 +1,12 @@
+class: Settlement
+table: settlement
+fields:
+  groupId: int
+  fromUserId: String
+  toUserId: String
+  amountCents: int
+  note: String
+  createdAt: DateTime
+indexes:
+  settlement_group_idx:
+    fields: groupId, createdAt

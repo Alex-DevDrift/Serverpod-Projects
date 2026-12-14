@@ -1,0 +1,29 @@
+emailIdp:
+  - startOtpLogin:
+  - verifyOtpLoginCode:
+  - finishOtpLogin:
+  - finishOtpRegistration:
+  - login:
+  - startRegistration:
+  - verifyRegistrationCode:
+  - finishRegistration:
+  - startPasswordReset:
+  - verifyPasswordResetCode:
+  - finishPasswordReset:
+  - hasAccount:
+jwtRefresh:
+  - refreshAccessToken:
+file:
+  - upload:
+  - list:
+  - delete:
+profile:
+  - getProfile:
+share:
+  - create:
+  - revoke:
+  - listForFile:
+  - audit:
+  - downloadByToken:
+greeting:
+  - hello:

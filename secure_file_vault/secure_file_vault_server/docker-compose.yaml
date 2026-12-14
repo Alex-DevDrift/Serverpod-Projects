@@ -1,0 +1,44 @@
+services:
+  # Development services
+  postgres:
+    image: ghcr.io/serverpod/postgres:16
+    ports:
+      - "8090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: secure_file_vault
+      POSTGRES_PASSWORD: "lC87sT3UcbOteNyLlYgXqAhjG-wC-Vwx"
+    volumes:
+      - secure_file_vault_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:6.2.6
+    ports:
+      - "8091:6379"
+    command: redis-server --requirepass "dK52lGSXg2OYyTtYb69xzGhxWPqeP4_P"
+    environment:
+      - REDIS_REPLICATION_MODE=master
+
+  # Test services
+  postgres_test:
+    image: ghcr.io/serverpod/postgres:16
+    ports:
+      - "9090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: secure_file_vault_test
+      POSTGRES_PASSWORD: "iS3YhnCMe_oTh_tzUrFO_OjD33UCtvbq"
+    volumes:
+      - secure_file_vault_test_data:/var/lib/postgresql/data
+
+  redis_test:
+    image: redis:6.2.6
+    ports:
+      - "9091:6379"
+    command: redis-server --requirepass "D3nvWDDD4T54MfPA1W-Od4-5IHfZ7lUY"
+    environment:
+      - REDIS_REPLICATION_MODE=master
+
+volumes:
+  secure_file_vault_data:
+  secure_file_vault_test_data:

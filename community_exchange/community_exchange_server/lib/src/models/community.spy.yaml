@@ -1,0 +1,13 @@
+class: Community
+table: community
+fields:
+  name: String
+  description: String
+  mode: String
+  inviteCode: String
+  createdByUserId: String
+  createdAt: DateTime
+indexes:
+  community_invite_code_idx:
+    fields: inviteCode
+    unique: true

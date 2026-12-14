@@ -1,0 +1,10 @@
+class: CardComment
+table: card_comment
+fields:
+  cardId: int
+  authorId: String
+  body: String
+  createdAt: DateTime
+indexes:
+  card_comment_card_idx:
+    fields: cardId, createdAt

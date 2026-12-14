@@ -1,0 +1,11 @@
+class: Item
+table: item
+fields:
+  title: String
+  category: String
+  description: String
+  totalCopies: int
+  createdAt: DateTime
+indexes:
+  item_title_idx:
+    fields: title

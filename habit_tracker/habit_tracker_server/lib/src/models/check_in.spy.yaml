@@ -1,0 +1,14 @@
+class: CheckIn
+table: check_in
+fields:
+  habitId: int
+  ownerId: String
+  date: String
+  done: bool
+  updatedAt: DateTime
+indexes:
+  check_in_unique_idx:
+    fields: habitId, date
+    unique: true
+  check_in_owner_idx:
+    fields: ownerId, date

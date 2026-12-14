@@ -1,0 +1,12 @@
+class: ListingPhoto
+table: listing_photo
+fields:
+  listingId: int
+  mimeType: String
+  sizeBytes: int
+  bytes: ByteData
+  sortOrder: int
+  createdAt: DateTime
+indexes:
+  listing_photo_listing_idx:
+    fields: listingId, sortOrder

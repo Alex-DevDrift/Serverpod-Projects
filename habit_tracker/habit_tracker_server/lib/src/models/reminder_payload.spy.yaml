@@ -1,0 +1,4 @@
+class: ReminderPayload
+fields:
+  habitId: int
+  ownerId: String

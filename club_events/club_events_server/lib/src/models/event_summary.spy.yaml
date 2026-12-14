@@ -1,0 +1,6 @@
+class: EventSummary
+fields:
+  event: Event
+  goingCount: int
+  waitlistedCount: int
+  myStatus: String?

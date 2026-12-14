@@ -1,0 +1,11 @@
+class: AppointmentReminder
+table: appointment_reminder
+fields:
+  appointmentId: int
+  userId: String
+  message: String
+  dueAt: DateTime
+  dismissed: bool
+indexes:
+  appointment_reminder_user_idx:
+    fields: userId, dismissed

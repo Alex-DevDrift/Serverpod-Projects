@@ -1,0 +1,15 @@
+class: Loan
+table: loan
+fields:
+  itemId: int
+  memberId: String
+  issuedByUserId: String
+  issuedAt: DateTime
+  dueAt: DateTime
+  returnedAt: DateTime?
+  isOverdue: bool
+indexes:
+  loan_item_returned_idx:
+    fields: itemId, returnedAt
+  loan_member_idx:
+    fields: memberId, issuedAt

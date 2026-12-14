@@ -1,0 +1,10 @@
+class: AccessLog
+table: access_log
+fields:
+  fileId: int
+  shareLinkId: int
+  accessorLabel: String
+  accessedAt: DateTime
+indexes:
+  access_log_file_idx:
+    fields: fileId, accessedAt

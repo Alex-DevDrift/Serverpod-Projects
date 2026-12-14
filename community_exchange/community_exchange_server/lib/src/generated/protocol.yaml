@@ -1,0 +1,58 @@
+emailIdp:
+  - startOtpLogin:
+  - verifyOtpLoginCode:
+  - finishOtpLogin:
+  - finishOtpRegistration:
+  - login:
+  - startRegistration:
+  - verifyRegistrationCode:
+  - finishRegistration:
+  - startPasswordReset:
+  - verifyPasswordResetCode:
+  - finishPasswordReset:
+  - hasAccount:
+jwtRefresh:
+  - refreshAccessToken:
+chat:
+  - startOrGetConversation:
+  - acceptFoundClaim:
+  - rejectFoundClaim:
+  - sendMessage:
+  - listMessages:
+  - streamMessages:
+  - blockConversation:
+  - listMyConversations:
+community:
+  - createCommunity:
+  - joinByInviteCode:
+  - myCommunities:
+  - listPublicCommunities:
+  - getMyMembership:
+listing:
+  - create:
+  - addPhoto:
+  - listPhotos:
+  - feed:
+  - getById:
+  - update:
+  - updateStatus:
+  - renew:
+  - delete:
+  - listMyListings:
+  - toggleFavourite:
+  - listSaved:
+moderation:
+  - reportTarget:
+  - getOpenReports:
+  - getPendingMembers:
+  - approveMember:
+  - removeListing:
+  - restoreListing:
+  - suspendMember:
+  - rotateInviteCode:
+  - getAuditLog:
+profile:
+  - getProfile:
+  - updateProfile:
+greeting:
+  - hello:

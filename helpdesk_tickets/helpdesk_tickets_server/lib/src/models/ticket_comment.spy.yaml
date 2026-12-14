@@ -1,0 +1,11 @@
+class: TicketComment
+table: ticket_comment
+fields:
+  ticketId: int
+  authorId: String
+  body: String
+  isInternal: bool
+  createdAt: DateTime
+indexes:
+  ticket_comment_ticket_idx:
+    fields: ticketId, createdAt

@@ -1,0 +1,10 @@
+class: PollOption
+table: poll_option
+fields:
+  pollId: int
+  label: String
+  sortOrder: int
+  voteCount: int
+indexes:
+  poll_option_poll_idx:
+    fields: pollId, sortOrder

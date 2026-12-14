@@ -1,0 +1,12 @@
+class: ModerationAction
+table: moderation_action
+fields:
+  communityId: int
+  moderatorId: String
+  action: String
+  targetId: String
+  reason: String
+  createdAt: DateTime
+indexes:
+  moderation_action_community_idx:
+    fields: communityId, createdAt

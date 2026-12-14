@@ -1,0 +1,29 @@
+emailIdp:
+  - startOtpLogin:
+  - verifyOtpLoginCode:
+  - finishOtpLogin:
+  - finishOtpRegistration:
+  - login:
+  - startRegistration:
+  - verifyRegistrationCode:
+  - finishRegistration:
+  - startPasswordReset:
+  - verifyPasswordResetCode:
+  - finishPasswordReset:
+  - hasAccount:
+jwtRefresh:
+  - refreshAccessToken:
+event:
+  - create:
+  - listUpcoming:
+  - myRsvps:
+  - rsvp:
+  - cancelRsvp:
+  - attendees:
+  - listReminders:
+  - dismissReminder:
+profile:
+  - getProfile:
+  - updateProfile:
+greeting:
+  - hello:

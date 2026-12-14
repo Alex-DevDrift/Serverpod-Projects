@@ -1,0 +1,6 @@
+class: BoardSnapshot
+fields:
+  board: Board
+  columns: List<BoardColumn>
+  cards: List<BoardCard>
+  members: List<BoardMember>

@@ -1,0 +1,15 @@
+class: AttendanceSession
+table: attendance_session
+fields:
+  organiserId: String
+  title: String
+  code: String
+  status: String
+  expiresAt: DateTime
+  createdAt: DateTime
+indexes:
+  attendance_session_code_idx:
+    fields: code
+    unique: true
+  attendance_session_org_idx:
+    fields: organiserId, createdAt

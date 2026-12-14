@@ -1,0 +1,4 @@
+class: ExpenseWithShares
+fields:
+  expense: Expense
+  shares: List<ExpenseShare>

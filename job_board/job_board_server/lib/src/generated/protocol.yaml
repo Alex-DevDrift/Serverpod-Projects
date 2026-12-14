@@ -1,0 +1,34 @@
+emailIdp:
+  - startOtpLogin:
+  - verifyOtpLoginCode:
+  - finishOtpLogin:
+  - finishOtpRegistration:
+  - login:
+  - startRegistration:
+  - verifyRegistrationCode:
+  - finishRegistration:
+  - startPasswordReset:
+  - verifyPasswordResetCode:
+  - finishPasswordReset:
+  - hasAccount:
+jwtRefresh:
+  - refreshAccessToken:
+application:
+  - apply:
+  - myApplications:
+  - applicantsForPost:
+  - updateApplicationStatus:
+  - downloadResume:
+job:
+  - create:
+  - browse:
+  - myPosts:
+moderation:
+  - pendingPosts:
+  - approvePost:
+  - rejectPost:
+profile:
+  - getProfile:
+  - updateProfile:
+greeting:
+  - hello:

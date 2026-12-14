@@ -1,0 +1,4 @@
+class: PresentListUpdate
+fields:
+  session: AttendanceSession
+  checkIns: List<CheckIn>
