@@ -1,0 +1,11 @@
+class: CertificateTemplate
+table: certificate_template
+fields:
+  ownerId: UuidValue
+  eventName: String
+  issuerName: String
+  bodyText: String
+  createdAt: DateTime
+indexes:
+  cert_template_owner_idx:
+    fields: ownerId, createdAt

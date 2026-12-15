@@ -1,0 +1,15 @@
+class: Certificate
+table: certificate
+fields:
+  templateId: int, relation(parent=certificate_template, onDelete=Cascade)
+  ownerId: UuidValue
+  recipientName: String
+  eventName: String
+  verificationCode: String
+  issuedAt: DateTime
+indexes:
+  certificate_code_idx:
+    fields: verificationCode
+    unique: true
+  certificate_template_idx:
+    fields: templateId, issuedAt
