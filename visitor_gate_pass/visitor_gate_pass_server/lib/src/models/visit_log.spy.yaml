@@ -1,0 +1,12 @@
+class: VisitLog
+table: visit_log
+fields:
+  passId: int, relation(parent=visitor_pass, onDelete=Cascade)
+  visitorLabel: String
+  passCode: String
+  checkedInById: UuidValue
+  checkedInAt: DateTime
+  checkedOutAt: DateTime?
+indexes:
+  visit_log_active_idx:
+    fields: checkedOutAt

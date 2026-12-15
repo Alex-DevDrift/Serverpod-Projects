@@ -1,0 +1,10 @@
+class: GateRole
+table: gate_role
+fields:
+  authUserId: UuidValue
+  role: String
+  createdAt: DateTime
+indexes:
+  gate_role_auth_idx:
+    fields: authUserId
+    unique: true

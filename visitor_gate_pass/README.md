@@ -1,33 +1,45 @@
-# 35. Visitor Gate Pass (`visitor_gate_pass`)
+# visitor_gate_pass
 
-**Status:** Spec only — not scaffolded yet. Independent mini project; build after projects 1-15, in order.
+A visitor gate pass app where hosts issue expiring pass codes and gate staff verify check-in/check-out with a live inside-now board built with Flutter and Serverpod (free, local-only setup).
 
-**Idea:** Visitor passes with approval and check-in/out log.
+## Idea
+Hosts create time-limited visitor passes, gate staff check visitors in and out while rejecting expired or already-used passes, and a real-time stream updates the live inside-now board.
 
-## MVP
-host creates pass, visitor code, gate check-in/out, live inside-now list, expiry.
+## Features
+- Email/password authentication (`serverpod_auth_idp_server` / `serverpod_auth_idp_flutter`)
+- Role-based access (`host`, `gate`, `admin` via `GateRole`)
+- Single-use pass codes with expiry (`PassExpiryCall` future call)
+- Host/admin-only pass cancellation
+- Live inside-now stream (`watchInside`)
 
-**Models:** VisitorPass, VisitLog.
+## Screens
+- **Login (`SignInScreen`)**: Email/password sign-in card.
+- **Gate Pass (`GatePassHomeScreen`)**: Issue Pass form, Gate Check-In input, Inside Now list with Check Out button, and Issued Passes list.
 
-**Endpoints:** PassEndpoint + inside stream.
+## Models
+- `VisitorPass` (`hostId`, `visitorLabel`, `purpose`, `passCode`, `status`, `expiresAt`, `createdAt`)
+- `VisitLog` (`passId`, `visitorLabel`, `passCode`, `checkedInById`, `checkedInAt`, `checkedOutAt`)
+- `GateRole` (`authUserId`, `role`, `createdAt`)
 
-**Serverpod used:** Auth, ORM, real-time streams, future calls.
+## Endpoints
+- `PassEndpoint`: `ensureRole`, `createPass`, `cancelPass`, `checkIn`, `checkOut`, `insideNow`, `listMyPasses`, `watchInside` (stream)
 
-## Build phases
-1. Scaffold with Serverpod (see ../SETUP.md) and run the sample app.
-2. Auth/roles and core models + migration.
-3. Core feature flow end to end.
-4. Edge cases, permissions, and polish with the shared design rules.
-5. Acceptance tests below, README update with verified vs unverified, CREDITS.md.
+## How to Run
+```powershell
+cd visitor_gate_pass
+dart pub get
+cd visitor_gate_pass_server
+serverpod generate
+serverpod create-migration
+cd ..
+serverpod start
+```
 
-## Acceptance tests
-expired/used pass rejected; inside list matches log; host/admin-only cancel.
+## Verified vs UNVERIFIED
+- **Verified:**
+  - None locally (authored as clean Serverpod + Flutter source without installing `serverpod_cli` or Pub packages on the host PC).
+- **UNVERIFIED:**
+  - `serverpod generate`, `serverpod create-migration`, `dart test` in `visitor_gate_pass_server`, `flutter test` in `visitor_gate_pass_flutter`, and live `serverpod start`.
 
-## Rules (same for every project)
-- Free and local first: no Serverpod Cloud, no paid services or API keys without explicit approval.
-- Build in small phases; run and verify after each phase; label anything untested UNVERIFIED.
-- Design: flat simple colours only (white #FFFFFF, ink #1A1A1A, light grey #F2F2F2, grey text #6B7280, border #E5E7EB, accent deep green #166534; red only for danger, amber only for warnings).
-- Anti AI-slop UI: no gradients, glassmorphism, neon glow, purple-blue schemes, floating blobs, generic heroes, fake stats, lorem ipsum, AI illustrations, or emoji icons. Real Pexels photos with credits in CREDITS.md; Material Symbols or Lucide icons; Pinterest is a moodboard only, never copy its images.
-- No personal data in code, seed data, or README. Generic placeholders only.
-- The server enforces all permissions. Never trust the client.
-- Setup: see ../SETUP.md. Scaffold inside this folder only when starting the build; this README is the spec.
+## Known Limits
+- Out of scope for v1: QR camera scanning and badge printing.

@@ -1,0 +1,16 @@
+class: VisitorPass
+table: visitor_pass
+fields:
+  hostId: UuidValue
+  visitorLabel: String
+  purpose: String
+  passCode: String
+  status: String
+  expiresAt: DateTime
+  createdAt: DateTime
+indexes:
+  visitor_pass_code_idx:
+    fields: passCode
+    unique: true
+  visitor_pass_host_idx:
+    fields: hostId, createdAt
