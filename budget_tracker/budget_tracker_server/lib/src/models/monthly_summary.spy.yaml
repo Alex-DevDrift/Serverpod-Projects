@@ -1,0 +1,8 @@
+class: MonthlySummary
+fields:
+  year: int
+  month: int
+  totalIncomeCents: int
+  totalExpenseCents: int
+  netCents: int
+  overBudgetCategories: List<String>

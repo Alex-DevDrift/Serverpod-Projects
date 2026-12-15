@@ -1,33 +1,47 @@
-# 22. Budget Tracker (`budget_tracker`)
+# budget_tracker
 
-**Status:** Spec only — not scaffolded yet. Independent mini project; build after projects 1-15, in order.
+An income and expense tracker with monthly category budgets, over-limit warnings, integer cents/paise accounting, and CSV export built with Flutter and Serverpod (free, local-only setup).
 
-**Idea:** Income/expense tracker with monthly category budgets.
+## Idea
+Track monthly income and expenses per category using exact integer cents/paise, set monthly category spending limits with over-budget alerts, and export monthly records to CSV.
 
-## MVP
-entries, categories, monthly budgets, over-limit warning, CSV export.
+## Features
+- Email/password authentication (`serverpod_auth_idp_server` / `serverpod_auth_idp_flutter`)
+- Income and expense categories
+- Exact integer `amountCents` / `limitCents` storage (no floating-point rounding drift)
+- Monthly budget limits with over-limit category flagging
+- Monthly CSV export (`exportCsv`)
+- Strict per-user `ownerId` isolation
 
-**Models:** Category, Transaction, Budget.
+## Screens
+- **Login (`SignInScreen`)**: Email/password sign-in card.
+- **Budget Home (`BudgetHomeScreen`)**: Monthly income/expense/net summary, amber over-budget banner, integer-cents entry form, and entry history.
 
-**Endpoints:** BudgetEndpoint.
+## Models
+- `Category` (`ownerId`, `name`, `kind`, `createdAt`)
+- `BudgetEntry` (`ownerId`, `categoryId`, `kind`, `amountCents`, `note`, `occurredAt`, `createdAt`)
+- `Budget` (`ownerId`, `categoryId`, `year`, `month`, `limitCents`, `updatedAt`)
+- `MonthlySummary` (`year`, `month`, `totalIncomeCents`, `totalExpenseCents`, `netCents`, `overBudgetCategories`)
 
-**Serverpod used:** Auth, ORM, web route CSV.
+## Endpoints
+- `BudgetEndpoint`: `createCategory`, `listCategories`, `setMonthlyBudget`, `addEntry`, `listEntries`, `monthlySummary`, `exportCsv`
 
-## Build phases
-1. Scaffold with Serverpod (see ../SETUP.md) and run the sample app.
-2. Auth/roles and core models + migration.
-3. Core feature flow end to end.
-4. Edge cases, permissions, and polish with the shared design rules.
-5. Acceptance tests below, README update with verified vs unverified, CREDITS.md.
+## How to Run
+```powershell
+cd budget_tracker
+dart pub get
+cd budget_tracker_server
+serverpod generate
+serverpod create-migration
+cd ..
+serverpod start
+```
 
-## Acceptance tests
-integer paise/cents only; totals reconcile; over-budget flagged.
+## Verified vs UNVERIFIED
+- **Verified:**
+  - None locally (authored as clean Serverpod + Flutter source without installing `serverpod_cli` or Pub packages on the host PC).
+- **UNVERIFIED:**
+  - `serverpod generate`, `serverpod create-migration`, `dart test` in `budget_tracker_server`, `flutter test` in `budget_tracker_flutter`, and live `serverpod start`.
 
-## Rules (same for every project)
-- Free and local first: no Serverpod Cloud, no paid services or API keys without explicit approval.
-- Build in small phases; run and verify after each phase; label anything untested UNVERIFIED.
-- Design: flat simple colours only (white #FFFFFF, ink #1A1A1A, light grey #F2F2F2, grey text #6B7280, border #E5E7EB, accent deep green #166534; red only for danger, amber only for warnings).
-- Anti AI-slop UI: no gradients, glassmorphism, neon glow, purple-blue schemes, floating blobs, generic heroes, fake stats, lorem ipsum, AI illustrations, or emoji icons. Real Pexels photos with credits in CREDITS.md; Material Symbols or Lucide icons; Pinterest is a moodboard only, never copy its images.
-- No personal data in code, seed data, or README. Generic placeholders only.
-- The server enforces all permissions. Never trust the client.
-- Setup: see ../SETUP.md. Scaffold inside this folder only when starting the build; this README is the spec.
+## Known Limits
+- Out of scope for v1: multi-currency conversion and bank feed imports.

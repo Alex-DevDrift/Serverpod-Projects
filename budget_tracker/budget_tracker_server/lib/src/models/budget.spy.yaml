@@ -1,0 +1,13 @@
+class: Budget
+table: budget
+fields:
+  ownerId: UuidValue
+  categoryId: int, relation(parent=category, onDelete=Cascade)
+  year: int
+  month: int
+  limitCents: int
+  updatedAt: DateTime
+indexes:
+  budget_unique_idx:
+    fields: ownerId, categoryId, year, month
+    unique: true

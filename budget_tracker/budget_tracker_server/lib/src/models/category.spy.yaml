@@ -1,0 +1,10 @@
+class: Category
+table: category
+fields:
+  ownerId: UuidValue
+  name: String
+  kind: String
+  createdAt: DateTime
+indexes:
+  category_owner_idx:
+    fields: ownerId, name

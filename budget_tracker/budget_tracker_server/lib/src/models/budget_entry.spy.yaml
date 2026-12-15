@@ -1,0 +1,13 @@
+class: BudgetEntry
+table: budget_entry
+fields:
+  ownerId: UuidValue
+  categoryId: int, relation(parent=category, onDelete=Cascade)
+  kind: String
+  amountCents: int
+  note: String
+  occurredAt: DateTime
+  createdAt: DateTime
+indexes:
+  budget_entry_owner_idx:
+    fields: ownerId, occurredAt
