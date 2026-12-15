@@ -1,33 +1,44 @@
-# 27. Parking Slot Booking (`parking_booking`)
+# parking_booking
 
-**Status:** Spec only — not scaffolded yet. Independent mini project; build after projects 1-15, in order.
+A parking slot booking app by zone and time window with transactional double-booking prevention, cancellation, and no-show expiry built with Flutter and Serverpod (free, local-only setup).
 
-**Idea:** Parking slots by time window, no double-booking.
+## Idea
+View available parking slots by zone, book a non-overlapping time window inside a database transaction, cancel to free the slot immediately, and expire unchecked-in bookings via future calls.
 
-## MVP
-slot list, book window, cancel, my bookings, admin slots, no-show expiry.
+## Features
+- Email/password authentication (`serverpod_auth_idp_server` / `serverpod_auth_idp_flutter`)
+- Parking slot listing by zone (`ParkingSlot`)
+- Transactional overlap check preventing double-booking
+- Immediate slot release on user cancellation
+- No-show expiry future call (`NoShowExpiryCall`)
 
-**Models:** ParkingSlot, Booking.
+## Screens
+- **Login (`SignInScreen`)**: Email/password sign-in card.
+- **Parking Home (`ParkingHomeScreen`)**: Zone slot list with 2h booking button and My Bookings cancellation controls.
 
-**Endpoints:** ParkingEndpoint.
+## Models
+- `ParkingSlot` (`code`, `zone`, `isActive`, `createdAt`)
+- `Booking` (`slotId`, `userId`, `slotCode`, `vehiclePlate`, `startAt`, `endAt`, `status`, `checkedInAt`, `createdAt`)
 
-**Serverpod used:** Auth, ORM transactions, future calls.
+## Endpoints
+- `ParkingEndpoint`: `listSlots`, `addSlot`, `bookSlot`, `cancelBooking`, `myBookings`
 
-## Build phases
-1. Scaffold with Serverpod (see ../SETUP.md) and run the sample app.
-2. Auth/roles and core models + migration.
-3. Core feature flow end to end.
-4. Edge cases, permissions, and polish with the shared design rules.
-5. Acceptance tests below, README update with verified vs unverified, CREDITS.md.
+## How to Run
+```powershell
+cd parking_booking
+dart pub get
+cd parking_booking_server
+serverpod generate
+serverpod create-migration
+cd ..
+serverpod start
+```
 
-## Acceptance tests
-no overlapping double-booking; cancel frees slot immediately.
+## Verified vs UNVERIFIED
+- **Verified:**
+  - None locally (authored as clean Serverpod + Flutter source without installing `serverpod_cli` or Pub packages on the host PC).
+- **UNVERIFIED:**
+  - `serverpod generate`, `serverpod create-migration`, `dart test` in `parking_booking_server`, `flutter test` in `parking_booking_flutter`, and live `serverpod start`.
 
-## Rules (same for every project)
-- Free and local first: no Serverpod Cloud, no paid services or API keys without explicit approval.
-- Build in small phases; run and verify after each phase; label anything untested UNVERIFIED.
-- Design: flat simple colours only (white #FFFFFF, ink #1A1A1A, light grey #F2F2F2, grey text #6B7280, border #E5E7EB, accent deep green #166534; red only for danger, amber only for warnings).
-- Anti AI-slop UI: no gradients, glassmorphism, neon glow, purple-blue schemes, floating blobs, generic heroes, fake stats, lorem ipsum, AI illustrations, or emoji icons. Real Pexels photos with credits in CREDITS.md; Material Symbols or Lucide icons; Pinterest is a moodboard only, never copy its images.
-- No personal data in code, seed data, or README. Generic placeholders only.
-- The server enforces all permissions. Never trust the client.
-- Setup: see ../SETUP.md. Scaffold inside this folder only when starting the build; this README is the spec.
+## Known Limits
+- Out of scope for v1: ANPR camera integration and EV charger metering.

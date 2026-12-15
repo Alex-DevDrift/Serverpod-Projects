@@ -1,0 +1,11 @@
+class: ParkingSlot
+table: parking_slot
+fields:
+  code: String
+  zone: String
+  isActive: bool
+  createdAt: DateTime
+indexes:
+  parking_slot_code_idx:
+    fields: code
+    unique: true

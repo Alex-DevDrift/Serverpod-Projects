@@ -1,0 +1,17 @@
+class: Booking
+table: booking
+fields:
+  slotId: int, relation(parent=parking_slot, onDelete=Cascade)
+  userId: UuidValue
+  slotCode: String
+  vehiclePlate: String
+  startAt: DateTime
+  endAt: DateTime
+  status: String
+  checkedInAt: DateTime?
+  createdAt: DateTime
+indexes:
+  booking_slot_idx:
+    fields: slotId, startAt, endAt
+  booking_user_idx:
+    fields: userId, startAt
