@@ -1,0 +1,14 @@
+class: Counter
+table: counter
+fields:
+  name: String
+  code: String
+  doctorToken: String
+  currentTokenNumber: int
+  avgConsultMinutes: int
+  isOpen: bool
+  createdAt: DateTime
+indexes:
+  counter_code_idx:
+    fields: code
+    unique: true

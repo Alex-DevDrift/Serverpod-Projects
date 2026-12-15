@@ -1,0 +1,7 @@
+class: QueueBoardState
+fields:
+  counter: Counter
+  calledToken: Token?
+  waitingTokens: List<Token>
+  estimatedWaitMinutes: int
+  completedTodayCount: int

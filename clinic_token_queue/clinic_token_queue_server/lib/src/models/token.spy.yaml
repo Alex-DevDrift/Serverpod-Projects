@@ -1,0 +1,16 @@
+class: Token
+table: token
+fields:
+  counterId: int, relation(parent=counter, onDelete=Cascade)
+  tokenNumber: int
+  patientLabel: String
+  status: String
+  issuedAt: DateTime
+  calledAt: DateTime?
+  completedAt: DateTime?
+indexes:
+  token_counter_num_idx:
+    fields: counterId, tokenNumber
+    unique: true
+  token_status_idx:
+    fields: counterId, status, tokenNumber

@@ -1,33 +1,44 @@
-# 25. Clinic Token Queue (`clinic_token_queue`)
+# clinic_token_queue
 
-**Status:** Spec only — not scaffolded yet. Independent mini project; build after projects 1-15, in order.
+A clinic token queue and live waiting board app for issuing tokens, calling the next visitor, skipping/marking done, and estimating wait times built with Flutter and Serverpod (free, local-only setup).
 
-**Idea:** Token queue with live waiting board.
+## Idea
+A clinic counter issues sequential queue tokens, broadcasts live waiting board updates via Serverpod streams, calculates estimated wait times, and enforces doctor-only token progression so no token is called twice.
 
-## MVP
-issue token, call next, live board, skip/recall, wait estimate, day report.
+## Features
+- Counter creation with doctor secret `doctorToken`
+- Sequential transactional token issuing (`issueToken`)
+- Doctor-only `callNext`, `markDone`, and `skipToken`
+- Live waiting board stream (`watchBoard`)
+- Estimated wait calculation (`waitingCount * avgConsultMinutes`) and daily completed count
 
-**Models:** Counter, Token.
+## Screens
+- **Queue Home (`QueueHomeScreen`)**: Open counter card, Now Serving status banner with Call Next button, Take Token form, and live waiting list.
 
-**Endpoints:** QueueEndpoint + board stream.
+## Models
+- `Counter` (`name`, `code`, `doctorToken`, `currentTokenNumber`, `avgConsultMinutes`, `isOpen`, `createdAt`)
+- `Token` (`counterId`, `tokenNumber`, `patientLabel`, `status`, `issuedAt`, `calledAt`, `completedAt`)
+- `CounterCreateResult`, `QueueBoardState` (DTOs)
 
-**Serverpod used:** Real-time streams, ORM, caching.
+## Endpoints
+- `QueueEndpoint`: `createCounter`, `issueToken`, `callNext`, `markDone`, `skipToken`, `getBoard`, `watchBoard` (stream)
 
-## Build phases
-1. Scaffold with Serverpod (see ../SETUP.md) and run the sample app.
-2. Auth/roles and core models + migration.
-3. Core feature flow end to end.
-4. Edge cases, permissions, and polish with the shared design rules.
-5. Acceptance tests below, README update with verified vs unverified, CREDITS.md.
+## How to Run
+```powershell
+cd clinic_token_queue
+dart pub get
+cd clinic_token_queue_server
+serverpod generate
+serverpod create-migration
+cd ..
+serverpod start
+```
 
-## Acceptance tests
-tokens called in order; board live; no token called twice.
+## Verified vs UNVERIFIED
+- **Verified:**
+  - None locally (authored as clean Serverpod + Flutter source without installing `serverpod_cli` or Pub packages on the host PC).
+- **UNVERIFIED:**
+  - `serverpod generate`, `serverpod create-migration`, `dart test` in `clinic_token_queue_server`, `flutter test` in `clinic_token_queue_flutter`, and live `serverpod start`.
 
-## Rules (same for every project)
-- Free and local first: no Serverpod Cloud, no paid services or API keys without explicit approval.
-- Build in small phases; run and verify after each phase; label anything untested UNVERIFIED.
-- Design: flat simple colours only (white #FFFFFF, ink #1A1A1A, light grey #F2F2F2, grey text #6B7280, border #E5E7EB, accent deep green #166534; red only for danger, amber only for warnings).
-- Anti AI-slop UI: no gradients, glassmorphism, neon glow, purple-blue schemes, floating blobs, generic heroes, fake stats, lorem ipsum, AI illustrations, or emoji icons. Real Pexels photos with credits in CREDITS.md; Material Symbols or Lucide icons; Pinterest is a moodboard only, never copy its images.
-- No personal data in code, seed data, or README. Generic placeholders only.
-- The server enforces all permissions. Never trust the client.
-- Setup: see ../SETUP.md. Scaffold inside this folder only when starting the build; this README is the spec.
+## Known Limits
+- Out of scope for v1: SMS alerts and multi-counter routing transfers.
