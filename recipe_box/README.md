@@ -1,33 +1,50 @@
-# 20. Recipe Box (`recipe_box`)
+# recipe_box
 
-**Status:** Spec only — not scaffolded yet. Independent mini project; build after projects 1-15, in order.
+A personal recipe collection with ingredients, photos, weekly meal planning, and auto-merged shopping lists built with Flutter and Serverpod (free, local-only setup).
 
-**Idea:** Recipes, weekly meal plan, auto shopping list.
+## Idea
+Store personal recipes with ingredients and optional validated photos, schedule recipes onto a weekly meal plan, and merge duplicate ingredients automatically into a single shopping list.
 
-## MVP
-recipe CRUD with photo, ingredients, week plan, merged shopping list, favourites.
+## Features
+- Email/password authentication (`serverpod_auth_idp_server` / `serverpod_auth_idp_flutter`)
+- Recipe CRUD with category, steps, ingredients, and favourites
+- Server-validated image upload (`image/jpeg`, `image/png`, `image/webp`, max 2 MB)
+- Weekly meal planner (`PlanEndpoint`)
+- Duplicate-merging shopping list generator (aggregates by ingredient name + unit)
+- Strict per-user `ownerId` isolation
 
-**Models:** Recipe, Ingredient, MealPlanEntry.
+## Screens
+- **Login (`SignInScreen`)**: Email/password sign-in card.
+- **Recipes (`RecipeHomeScreen` - Recipes tab)**: Search, favourite toggle, and one-tap Add to Plan.
+- **Add Recipe (`RecipeHomeScreen` - Add Recipe tab)**: Create recipe with ingredient quantities and steps.
+- **Shopping List (`RecipeHomeScreen` - Shopping List tab)**: Aggregated quantities from planned meals.
 
-**Endpoints:** RecipeEndpoint, PlanEndpoint.
+## Models
+- `Recipe` (`ownerId`, `title`, `category`, `steps`, `isFavourite`, `photoMimeType`, `photoBytesBase64`, `createdAt`, `updatedAt`)
+- `Ingredient` (`recipeId`, `ownerId`, `name`, `quantity`, `unit`)
+- `MealPlanEntry` (`ownerId`, `recipeId`, `dayOfWeek`, `mealSlot`, `createdAt`)
+- `ShoppingListItem` (`name`, `unit`, `totalQuantity`)
 
-**Serverpod used:** Auth, ORM, file uploads.
+## Endpoints
+- `RecipeEndpoint`: `createRecipe`, `listRecipes`, `listIngredients`, `toggleFavourite`, `deleteRecipe`
+- `PlanEndpoint`: `addMealPlanEntry`, `listWeekPlan`, `generateShoppingList`
 
-## Build phases
-1. Scaffold with Serverpod (see ../SETUP.md) and run the sample app.
-2. Auth/roles and core models + migration.
-3. Core feature flow end to end.
-4. Edge cases, permissions, and polish with the shared design rules.
-5. Acceptance tests below, README update with verified vs unverified, CREDITS.md.
+## How to Run
+```powershell
+cd recipe_box
+dart pub get
+cd recipe_box_server
+serverpod generate
+serverpod create-migration
+cd ..
+serverpod start
+```
 
-## Acceptance tests
-shopping list merges duplicates; owner-only recipes; upload validation works.
+## Verified vs UNVERIFIED
+- **Verified:**
+  - None locally (authored as clean Serverpod + Flutter source without installing `serverpod_cli` or Pub packages on the host PC).
+- **UNVERIFIED:**
+  - `serverpod generate`, `serverpod create-migration`, `dart test` in `recipe_box_server`, `flutter test` in `recipe_box_flutter`, and live `serverpod start`.
 
-## Rules (same for every project)
-- Free and local first: no Serverpod Cloud, no paid services or API keys without explicit approval.
-- Build in small phases; run and verify after each phase; label anything untested UNVERIFIED.
-- Design: flat simple colours only (white #FFFFFF, ink #1A1A1A, light grey #F2F2F2, grey text #6B7280, border #E5E7EB, accent deep green #166534; red only for danger, amber only for warnings).
-- Anti AI-slop UI: no gradients, glassmorphism, neon glow, purple-blue schemes, floating blobs, generic heroes, fake stats, lorem ipsum, AI illustrations, or emoji icons. Real Pexels photos with credits in CREDITS.md; Material Symbols or Lucide icons; Pinterest is a moodboard only, never copy its images.
-- No personal data in code, seed data, or README. Generic placeholders only.
-- The server enforces all permissions. Never trust the client.
-- Setup: see ../SETUP.md. Scaffold inside this folder only when starting the build; this README is the spec.
+## Known Limits
+- Out of scope for v1: unit conversion (e.g. grams to kilograms) and public recipe sharing.

@@ -1,0 +1,11 @@
+class: MealPlanEntry
+table: meal_plan_entry
+fields:
+  ownerId: UuidValue
+  recipeId: int, relation(parent=recipe, onDelete=Cascade)
+  dayOfWeek: int
+  mealSlot: String
+  createdAt: DateTime
+indexes:
+  meal_plan_owner_day_idx:
+    fields: ownerId, dayOfWeek

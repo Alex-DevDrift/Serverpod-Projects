@@ -1,0 +1,15 @@
+class: Recipe
+table: recipe
+fields:
+  ownerId: UuidValue
+  title: String
+  category: String
+  steps: String
+  isFavourite: bool
+  photoMimeType: String?
+  photoBytesBase64: String?
+  createdAt: DateTime
+  updatedAt: DateTime
+indexes:
+  recipe_owner_idx:
+    fields: ownerId, createdAt
