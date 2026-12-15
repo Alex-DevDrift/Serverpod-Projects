@@ -1,0 +1,19 @@
+class: Invoice
+table: invoice
+fields:
+  ownerId: UuidValue
+  clientId: int, relation(parent=client_record, onDelete=Cascade)
+  invoiceNumber: String
+  clientName: String
+  status: String
+  taxRatePercent: int
+  subtotalCents: int
+  taxCents: int
+  totalCents: int
+  dueAt: DateTime
+  paidAt: DateTime?
+  createdAt: DateTime
+  updatedAt: DateTime
+indexes:
+  invoice_owner_idx:
+    fields: ownerId, createdAt

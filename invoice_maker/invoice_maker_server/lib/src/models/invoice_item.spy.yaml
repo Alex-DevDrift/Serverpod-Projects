@@ -1,0 +1,12 @@
+class: InvoiceItem
+table: invoice_item
+fields:
+  invoiceId: int, relation(parent=invoice, onDelete=Cascade)
+  ownerId: UuidValue
+  description: String
+  quantity: int
+  unitPriceCents: int
+  lineTotalCents: int
+indexes:
+  invoice_item_idx:
+    fields: invoiceId

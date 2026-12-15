@@ -1,0 +1,11 @@
+class: ClientRecord
+table: client_record
+fields:
+  ownerId: UuidValue
+  name: String
+  email: String
+  address: String
+  createdAt: DateTime
+indexes:
+  client_record_owner_idx:
+    fields: ownerId, name

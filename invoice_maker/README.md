@@ -1,33 +1,47 @@
-# 23. Invoice Maker (`invoice_maker`)
+# invoice_maker
 
-**Status:** Spec only — not scaffolded yet. Independent mini project; build after projects 1-15, in order.
+An invoice generator for freelancers and small shops with client management, integer-cent line items and tax calculation, paid locking, overdue future calls, and PDF export built with Flutter and Serverpod (free, local-only setup).
 
-**Idea:** Invoices for freelancers/small shops with PDF export.
+## Idea
+Create client records and itemized invoices on your own Serverpod server, compute exact integer-cent subtotals/tax/totals, lock paid invoices, flag overdue sent invoices, and export matching PDF bytes.
 
-## MVP
-clients, line items + tax, auto totals, draft/sent/paid/overdue, PDF, overdue job.
+## Features
+- Email/password authentication (`serverpod_auth_idp_server` / `serverpod_auth_idp_flutter`)
+- Client management (`ClientRecord`)
+- Server-calculated integer-cent `subtotalCents`, `taxCents`, `totalCents`
+- Invoice status flow (`draft` -> `sent` -> `paid` / `overdue`) with paid-invoice locking
+- Scheduled `OverdueInvoiceCall` future call for unpaid sent invoices
+- Valid `%PDF-1.4` invoice export (`exportPdf`) matching screen totals
+- Strict per-user `ownerId` isolation
 
-**Models:** Client, Invoice, InvoiceItem.
+## Screens
+- **Login (`SignInScreen`)**: Email/password sign-in card.
+- **Invoices (`InvoiceHomeScreen`)**: Create invoice form, invoice list with calculated totals, and Mark Paid control.
 
-**Endpoints:** InvoiceEndpoint.
+## Models
+- `ClientRecord` (`ownerId`, `name`, `email`, `address`, `createdAt`)
+- `Invoice` (`ownerId`, `clientId`, `invoiceNumber`, `clientName`, `status`, `taxRatePercent`, `subtotalCents`, `taxCents`, `totalCents`, `dueAt`, `paidAt`, `createdAt`, `updatedAt`)
+- `InvoiceItem` (`invoiceId`, `ownerId`, `description`, `quantity`, `unitPriceCents`, `lineTotalCents`)
 
-**Serverpod used:** Auth, ORM, future calls, PDF route.
+## Endpoints
+- `InvoiceEndpoint`: `createClient`, `listClients`, `createInvoice`, `updateStatus`, `listInvoices`, `listItems`, `exportPdf`
 
-## Build phases
-1. Scaffold with Serverpod (see ../SETUP.md) and run the sample app.
-2. Auth/roles and core models + migration.
-3. Core feature flow end to end.
-4. Edge cases, permissions, and polish with the shared design rules.
-5. Acceptance tests below, README update with verified vs unverified, CREDITS.md.
+## How to Run
+```powershell
+cd invoice_maker
+dart pub get
+cd invoice_maker_server
+serverpod generate
+serverpod create-migration
+cd ..
+serverpod start
+```
 
-## Acceptance tests
-totals exact in integer paise/cents; paid invoice locked; PDF matches screen.
+## Verified vs UNVERIFIED
+- **Verified:**
+  - None locally (authored as clean Serverpod + Flutter source without installing `serverpod_cli` or Pub packages on the host PC).
+- **UNVERIFIED:**
+  - `serverpod generate`, `serverpod create-migration`, `dart test` in `invoice_maker_server`, `flutter test` in `invoice_maker_flutter`, and live `serverpod start`.
 
-## Rules (same for every project)
-- Free and local first: no Serverpod Cloud, no paid services or API keys without explicit approval.
-- Build in small phases; run and verify after each phase; label anything untested UNVERIFIED.
-- Design: flat simple colours only (white #FFFFFF, ink #1A1A1A, light grey #F2F2F2, grey text #6B7280, border #E5E7EB, accent deep green #166534; red only for danger, amber only for warnings).
-- Anti AI-slop UI: no gradients, glassmorphism, neon glow, purple-blue schemes, floating blobs, generic heroes, fake stats, lorem ipsum, AI illustrations, or emoji icons. Real Pexels photos with credits in CREDITS.md; Material Symbols or Lucide icons; Pinterest is a moodboard only, never copy its images.
-- No personal data in code, seed data, or README. Generic placeholders only.
-- The server enforces all permissions. Never trust the client.
-- Setup: see ../SETUP.md. Scaffold inside this folder only when starting the build; this README is the spec.
+## Known Limits
+- Out of scope for v1: online payment gateways and automated email sending.

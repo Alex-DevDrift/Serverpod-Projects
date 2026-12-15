@@ -1,0 +1,11 @@
+name: _
+publish_to: none
+
+environment:
+  sdk: '^3.12.2'
+
+workspace:
+  - invoice_maker_client
+  - invoice_maker_server
+  - invoice_maker_flutter
+
