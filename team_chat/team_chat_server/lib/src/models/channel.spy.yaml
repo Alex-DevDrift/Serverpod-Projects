@@ -1,0 +1,11 @@
+class: Channel
+table: channel
+fields:
+  name: String
+  topic: String
+  ownerId: UuidValue
+  isPrivate: bool
+  createdAt: DateTime
+indexes:
+  channel_name_idx:
+    fields: name

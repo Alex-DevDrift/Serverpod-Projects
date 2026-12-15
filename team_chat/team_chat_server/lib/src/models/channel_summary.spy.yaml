@@ -1,0 +1,5 @@
+class: ChannelSummary
+fields:
+  channel: Channel
+  unreadCount: int
+  memberCount: int

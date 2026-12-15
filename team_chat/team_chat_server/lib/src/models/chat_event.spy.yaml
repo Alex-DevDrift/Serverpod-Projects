@@ -1,0 +1,8 @@
+class: ChatEvent
+fields:
+  type: String
+  channelId: int
+  senderId: UuidValue
+  senderName: String
+  body: String
+  createdAt: DateTime

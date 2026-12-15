@@ -1,0 +1,13 @@
+class: ChannelMember
+table: channel_member
+fields:
+  channelId: int, relation(parent=channel, onDelete=Cascade)
+  userId: UuidValue
+  displayName: String
+  isOnline: bool
+  lastReadAt: DateTime
+  lastSeenAt: DateTime
+indexes:
+  channel_member_unique_idx:
+    fields: channelId, userId
+    unique: true

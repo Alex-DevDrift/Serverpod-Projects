@@ -1,0 +1,11 @@
+class: ChatMessage
+table: chat_message
+fields:
+  channelId: int, relation(parent=channel, onDelete=Cascade)
+  senderId: UuidValue
+  senderName: String
+  body: String
+  createdAt: DateTime
+indexes:
+  chat_message_channel_idx:
+    fields: channelId, createdAt

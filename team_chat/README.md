@@ -1,33 +1,46 @@
-# 19. Team Chat (`team_chat`)
+# team_chat
 
-**Status:** Spec only — not scaffolded yet. Independent mini project; build after projects 1-15, in order.
+A team group chat app with channels, presence, typing indicators, unread counts, and message search built with Flutter and Serverpod (free, local-only setup).
 
-**Idea:** Team chat with channels, presence, typing indicators.
+## Idea
+Team members create private or shared channels, send messages over real-time Serverpod streams, track unread counts per member, view online presence, and search channel history.
 
-## MVP
-channels, live messages, presence, typing, unread counts, search.
+## Features
+- Email/password authentication (`serverpod_auth_idp_server` / `serverpod_auth_idp_flutter`)
+- Create channels and add members (owner-only member management)
+- Membership-gated message reading, sending, searching, and live streaming
+- Server-tracked unread counts cleared automatically when opening a channel
+- Real-time message and typing event stream (`watchChannel`)
 
-**Models:** Channel, ChannelMember, Message.
+## Screens
+- **Login (`SignInScreen`)**: Email/password sign-in card.
+- **Channels & Thread (`ChatHomeScreen`)**: Channel list with unread badges, channel creation, online member count, ordered message thread, and composer.
 
-**Endpoints:** ChatEndpoint + streams.
+## Models
+- `Channel` (`name`, `topic`, `ownerId`, `isPrivate`, `createdAt`)
+- `ChannelMember` (`channelId`, `userId`, `displayName`, `isOnline`, `lastReadAt`, `lastSeenAt`)
+- `ChatMessage` (`channelId`, `senderId`, `senderName`, `body`, `createdAt`)
+- `ChannelSummary`, `ChatEvent` (DTOs)
 
-**Serverpod used:** Auth, real-time streams, ORM.
+## Endpoints
+- `ChatEndpoint`: `createChannel`, `addMember`, `listMyChannels`, `openChannel`, `sendMessage`, `setTyping`, `searchMessages`, `listMembers`, `watchChannel` (stream)
 
-## Build phases
-1. Scaffold with Serverpod (see ../SETUP.md) and run the sample app.
-2. Auth/roles and core models + migration.
-3. Core feature flow end to end.
-4. Edge cases, permissions, and polish with the shared design rules.
-5. Acceptance tests below, README update with verified vs unverified, CREDITS.md.
+## How to Run
+```powershell
+cd team_chat
+dart pub get
+cd team_chat_server
+serverpod generate
+serverpod create-migration
+cd ..
+serverpod start
+```
 
-## Acceptance tests
-messages live in order; non-members cannot read; unread clears on open.
+## Verified vs UNVERIFIED
+- **Verified:**
+  - None locally (authored as clean Serverpod + Flutter source without installing `serverpod_cli` or Pub packages on the host PC).
+- **UNVERIFIED:**
+  - `serverpod generate`, `serverpod create-migration`, `dart test` in `team_chat_server`, `flutter test` in `team_chat_flutter`, and live `serverpod start`.
 
-## Rules (same for every project)
-- Free and local first: no Serverpod Cloud, no paid services or API keys without explicit approval.
-- Build in small phases; run and verify after each phase; label anything untested UNVERIFIED.
-- Design: flat simple colours only (white #FFFFFF, ink #1A1A1A, light grey #F2F2F2, grey text #6B7280, border #E5E7EB, accent deep green #166534; red only for danger, amber only for warnings).
-- Anti AI-slop UI: no gradients, glassmorphism, neon glow, purple-blue schemes, floating blobs, generic heroes, fake stats, lorem ipsum, AI illustrations, or emoji icons. Real Pexels photos with credits in CREDITS.md; Material Symbols or Lucide icons; Pinterest is a moodboard only, never copy its images.
-- No personal data in code, seed data, or README. Generic placeholders only.
-- The server enforces all permissions. Never trust the client.
-- Setup: see ../SETUP.md. Scaffold inside this folder only when starting the build; this README is the spec.
+## Known Limits
+- Out of scope for v1: file attachments, emoji reactions, and threaded sub-replies.
