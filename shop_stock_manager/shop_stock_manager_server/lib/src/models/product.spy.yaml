@@ -1,0 +1,13 @@
+class: Product
+table: product
+fields:
+  sku: String
+  name: String
+  quantity: int
+  reorderLevel: int
+  createdAt: DateTime
+  updatedAt: DateTime
+indexes:
+  product_sku_idx:
+    fields: sku
+    unique: true

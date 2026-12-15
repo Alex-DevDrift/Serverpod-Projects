@@ -1,33 +1,46 @@
-# 24. Shop Stock Manager (`shop_stock_manager`)
+# shop_stock_manager
 
-**Status:** Spec only — not scaffolded yet. Independent mini project; build after projects 1-15, in order.
+A small-shop inventory manager for products, stock in/out adjustments, low-stock alerts, search, and audit history built with Flutter and Serverpod (free, local-only setup).
 
-**Idea:** Small-shop inventory with low-stock alerts.
+## Idea
+Track shop SKUs and quantities in transactional PostgreSQL tables, prevent negative stock balances, record every stock movement with actor and reason, flag low-stock items, and restrict product deletion to shop owners.
 
-## MVP
-products/SKU, stock in/out, low-stock alerts, search, daily report.
+## Features
+- Email/password authentication (`serverpod_auth_idp_server` / `serverpod_auth_idp_flutter`)
+- Role-based shop staff (`owner` vs `staff`)
+- Product/SKU creation and search
+- Transactional stock in/out (`adjustStock`) rejecting negative stock
+- Full `StockMovement` audit log
+- Low-stock alerts (`quantity <= reorderLevel`)
 
-**Models:** Product, StockMovement.
+## Screens
+- **Login (`SignInScreen`)**: Email/password sign-in card.
+- **Inventory (`StockHomeScreen`)**: Amber low-stock alert banner, Add Product card, search bar, and +/-1 stock controls.
 
-**Endpoints:** StockEndpoint.
+## Models
+- `Product` (`sku`, `name`, `quantity`, `reorderLevel`, `createdAt`, `updatedAt`)
+- `StockMovement` (`productId`, `actorId`, `delta`, `resultingQuantity`, `reason`, `createdAt`)
+- `ShopStaff` (`authUserId`, `role`, `createdAt`)
 
-**Serverpod used:** Auth, ORM transactions, future calls.
+## Endpoints
+- `StockEndpoint`: `ensureStaff`, `addProduct`, `listProducts`, `adjustStock`, `listMovements`, `lowStockAlerts`, `deleteProduct`
 
-## Build phases
-1. Scaffold with Serverpod (see ../SETUP.md) and run the sample app.
-2. Auth/roles and core models + migration.
-3. Core feature flow end to end.
-4. Edge cases, permissions, and polish with the shared design rules.
-5. Acceptance tests below, README update with verified vs unverified, CREDITS.md.
+## How to Run
+```powershell
+cd shop_stock_manager
+dart pub get
+cd shop_stock_manager_server
+serverpod generate
+serverpod create-migration
+cd ..
+serverpod start
+```
 
-## Acceptance tests
-stock never negative; every change recorded; staff cannot delete products.
+## Verified vs UNVERIFIED
+- **Verified:**
+  - None locally (authored as clean Serverpod + Flutter source without installing `serverpod_cli` or Pub packages on the host PC).
+- **UNVERIFIED:**
+  - `serverpod generate`, `serverpod create-migration`, `dart test` in `shop_stock_manager_server`, `flutter test` in `shop_stock_manager_flutter`, and live `serverpod start`.
 
-## Rules (same for every project)
-- Free and local first: no Serverpod Cloud, no paid services or API keys without explicit approval.
-- Build in small phases; run and verify after each phase; label anything untested UNVERIFIED.
-- Design: flat simple colours only (white #FFFFFF, ink #1A1A1A, light grey #F2F2F2, grey text #6B7280, border #E5E7EB, accent deep green #166534; red only for danger, amber only for warnings).
-- Anti AI-slop UI: no gradients, glassmorphism, neon glow, purple-blue schemes, floating blobs, generic heroes, fake stats, lorem ipsum, AI illustrations, or emoji icons. Real Pexels photos with credits in CREDITS.md; Material Symbols or Lucide icons; Pinterest is a moodboard only, never copy its images.
-- No personal data in code, seed data, or README. Generic placeholders only.
-- The server enforces all permissions. Never trust the client.
-- Setup: see ../SETUP.md. Scaffold inside this folder only when starting the build; this README is the spec.
+## Known Limits
+- Out of scope for v1: barcode scanning, supplier purchase orders, and multi-warehouse transfers.

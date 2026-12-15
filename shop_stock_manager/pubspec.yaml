@@ -1,0 +1,11 @@
+name: _
+publish_to: none
+
+environment:
+  sdk: '^3.12.2'
+
+workspace:
+  - shop_stock_manager_client
+  - shop_stock_manager_server
+  - shop_stock_manager_flutter
+

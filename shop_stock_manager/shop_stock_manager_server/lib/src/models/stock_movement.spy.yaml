@@ -1,0 +1,12 @@
+class: StockMovement
+table: stock_movement
+fields:
+  productId: int, relation(parent=product, onDelete=Cascade)
+  actorId: UuidValue
+  delta: int
+  resultingQuantity: int
+  reason: String
+  createdAt: DateTime
+indexes:
+  stock_movement_prod_idx:
+    fields: productId, createdAt
