@@ -1,0 +1,11 @@
+class: Vote
+table: vote
+fields:
+  targetType: String
+  targetId: int
+  voterId: UuidValue
+  createdAt: DateTime
+indexes:
+  vote_unique_idx:
+    fields: targetType, targetId, voterId
+    unique: true

@@ -1,0 +1,13 @@
+class: Answer
+table: answer
+fields:
+  postId: int, relation(parent=post, onDelete=Cascade)
+  authorId: UuidValue
+  body: String
+  upvoteCount: int
+  isAccepted: bool
+  isRemoved: bool
+  createdAt: DateTime
+indexes:
+  answer_post_idx:
+    fields: postId, isRemoved, createdAt

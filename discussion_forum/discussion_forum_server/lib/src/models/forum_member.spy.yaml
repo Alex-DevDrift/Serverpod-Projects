@@ -1,0 +1,10 @@
+class: ForumMember
+table: forum_member
+fields:
+  authUserId: UuidValue
+  role: String
+  createdAt: DateTime
+indexes:
+  forum_member_auth_idx:
+    fields: authUserId
+    unique: true

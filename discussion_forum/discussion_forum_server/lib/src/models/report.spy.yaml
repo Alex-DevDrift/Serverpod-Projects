@@ -1,0 +1,12 @@
+class: Report
+table: report
+fields:
+  targetType: String
+  targetId: int
+  reporterId: UuidValue
+  reason: String
+  status: String
+  createdAt: DateTime
+indexes:
+  report_status_idx:
+    fields: status, createdAt

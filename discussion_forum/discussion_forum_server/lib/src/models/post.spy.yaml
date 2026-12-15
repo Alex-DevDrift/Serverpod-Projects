@@ -1,0 +1,17 @@
+class: Post
+table: post
+fields:
+  categoryId: int, relation(parent=category, onDelete=Cascade)
+  authorId: UuidValue
+  title: String
+  body: String
+  acceptedAnswerId: int?
+  upvoteCount: int
+  isRemoved: bool
+  createdAt: DateTime
+  updatedAt: DateTime
+indexes:
+  post_cat_idx:
+    fields: categoryId, isRemoved, createdAt
+  post_author_idx:
+    fields: authorId

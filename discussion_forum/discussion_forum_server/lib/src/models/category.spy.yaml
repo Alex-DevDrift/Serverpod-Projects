@@ -1,0 +1,10 @@
+class: Category
+table: category
+fields:
+  name: String
+  slug: String
+  description: String
+indexes:
+  category_slug_idx:
+    fields: slug
+    unique: true

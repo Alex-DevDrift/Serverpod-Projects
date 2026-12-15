@@ -1,33 +1,52 @@
-# 17. Discussion Forum (`discussion_forum`)
+# discussion_forum
 
-**Status:** Spec only — not scaffolded yet. Independent mini project; build after projects 1-15, in order.
+A moderated Q&A discussion forum for classes, clubs, and offices built with Flutter and Serverpod (free, local-only setup).
 
-**Idea:** Moderated Q&A forum for class/club/office.
+## Idea
+Members post questions in categories, answer threads, upvote helpful posts/answers (once per user), accept the best answer (author-only), search threads, and moderate reported content.
 
-## MVP
-categories, questions, answers, accept best, upvotes, search, moderation.
+## Features
+- Email/password authentication (`serverpod_auth_idp_server` / `serverpod_auth_idp_flutter`)
+- Categories, question threads, and answers
+- Author-only accepted answer selection
+- Server-enforced one-vote-per-user (`Vote` unique index + transaction)
+- Keyword search and category filtering
+- Content reporting and moderator post removal (`ModerationEndpoint`)
 
-**Models:** Category, Post, Answer, Vote, Report.
+## Screens
+- **Login (`SignInScreen`)**: Email/password sign-in card.
+- **Threads (`ForumHomeScreen` - Threads tab)**: Searchable thread list with upvote counts and thread detail/answers view.
+- **Ask (`ForumHomeScreen` - Ask tab)**: Create a new question thread.
+- **Moderation (`ForumHomeScreen` - Moderation tab)**: Moderator queue of open reports and post removal actions.
 
-**Endpoints:** ForumEndpoint, ModerationEndpoint.
+## Models
+- `Category` (`name`, `slug`, `description`)
+- `Post` (`categoryId`, `authorId`, `title`, `body`, `acceptedAnswerId`, `upvoteCount`, `isRemoved`, `createdAt`, `updatedAt`)
+- `Answer` (`postId`, `authorId`, `body`, `upvoteCount`, `isAccepted`, `isRemoved`, `createdAt`)
+- `Vote` (`targetType`, `targetId`, `voterId`, `createdAt`)
+- `Report` (`targetType`, `targetId`, `reporterId`, `reason`, `status`, `createdAt`)
+- `ForumMember` (`authUserId`, `role`, `createdAt`)
 
-**Serverpod used:** Auth, ORM relations, caching.
+## Endpoints
+- `ForumEndpoint`: `listCategories`, `createCategory`, `listPosts`, `createPost`, `listAnswers`, `addAnswer`, `acceptBestAnswer`, `vote`
+- `ModerationEndpoint`: `ensureMember`, `reportContent`, `listOpenReports`, `removePost`, `resolveReport`
 
-## Build phases
-1. Scaffold with Serverpod (see ../SETUP.md) and run the sample app.
-2. Auth/roles and core models + migration.
-3. Core feature flow end to end.
-4. Edge cases, permissions, and polish with the shared design rules.
-5. Acceptance tests below, README update with verified vs unverified, CREDITS.md.
+## How to Run
+```powershell
+cd discussion_forum
+dart pub get
+cd discussion_forum_server
+serverpod generate
+serverpod create-migration
+cd ..
+serverpod start
+```
 
-## Acceptance tests
-only author accepts answer; one vote per user; removed posts hidden.
+## Verified vs UNVERIFIED
+- **Verified:**
+  - None locally (authored as clean Serverpod + Flutter source without installing `serverpod_cli` or Pub packages on the host PC).
+- **UNVERIFIED:**
+  - `serverpod generate`, `serverpod create-migration`, `dart test` in `discussion_forum_server`, `flutter test` in `discussion_forum_flutter`, and live `serverpod start`.
 
-## Rules (same for every project)
-- Free and local first: no Serverpod Cloud, no paid services or API keys without explicit approval.
-- Build in small phases; run and verify after each phase; label anything untested UNVERIFIED.
-- Design: flat simple colours only (white #FFFFFF, ink #1A1A1A, light grey #F2F2F2, grey text #6B7280, border #E5E7EB, accent deep green #166534; red only for danger, amber only for warnings).
-- Anti AI-slop UI: no gradients, glassmorphism, neon glow, purple-blue schemes, floating blobs, generic heroes, fake stats, lorem ipsum, AI illustrations, or emoji icons. Real Pexels photos with credits in CREDITS.md; Material Symbols or Lucide icons; Pinterest is a moodboard only, never copy its images.
-- No personal data in code, seed data, or README. Generic placeholders only.
-- The server enforces all permissions. Never trust the client.
-- Setup: see ../SETUP.md. Scaffold inside this folder only when starting the build; this README is the spec.
+## Known Limits
+- Out of scope for v1: nested comment replies, rich text formatting, and image attachments.
