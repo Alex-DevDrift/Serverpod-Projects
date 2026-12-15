@@ -1,0 +1,12 @@
+class: PlantPhoto
+table: plant_photo
+fields:
+  plantId: int, relation(parent=plant, onDelete=Cascade)
+  ownerId: UuidValue
+  mimeType: String
+  bytesBase64: String
+  caption: String
+  takenAt: DateTime
+indexes:
+  plant_photo_idx:
+    fields: plantId, takenAt

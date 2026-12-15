@@ -1,0 +1,11 @@
+class: CareLog
+table: care_log
+fields:
+  plantId: int, relation(parent=plant, onDelete=Cascade)
+  ownerId: UuidValue
+  action: String
+  note: String
+  loggedAt: DateTime
+indexes:
+  care_log_plant_idx:
+    fields: plantId, loggedAt

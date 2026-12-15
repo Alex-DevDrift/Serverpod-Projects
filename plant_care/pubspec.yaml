@@ -1,0 +1,11 @@
+name: _
+publish_to: none
+
+environment:
+  sdk: '^3.12.2'
+
+workspace:
+  - plant_care_client
+  - plant_care_server
+  - plant_care_flutter
+

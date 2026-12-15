@@ -1,0 +1,13 @@
+class: Plant
+table: plant
+fields:
+  ownerId: UuidValue
+  name: String
+  species: String
+  wateringIntervalDays: int
+  nextWateringAt: DateTime
+  reminderDue: bool
+  createdAt: DateTime
+indexes:
+  plant_owner_due_idx:
+    fields: ownerId, nextWateringAt

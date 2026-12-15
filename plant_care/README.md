@@ -1,33 +1,46 @@
-# 34. Plant Care Tracker (`plant_care`)
+# plant_care
 
-**Status:** Spec only — not scaffolded yet. Independent mini project; build after projects 1-15, in order.
+A plant care tracker with watering schedules, server-scheduled reminders, care logs, and photo timelines built with Flutter and Serverpod (free, local-only setup).
 
-**Idea:** Plants, watering schedules, growth photos.
+## Idea
+Track your plants, schedule recurring watering intervals with `WateringReminderCall`, log care events, record growth photos, and list overdue plants first.
 
-## MVP
-plant profiles + photo, watering interval, due-today, care log, reminders, photo timeline.
+## Features
+- Email/password authentication (`serverpod_auth_idp_server` / `serverpod_auth_idp_flutter`)
+- Plant profiles with custom watering intervals
+- Overdue-first plant sorting (`nextWateringAt.asc()`)
+- Watering action resetting due date and logging `CareLog`
+- Validated photo timeline (`PlantPhoto`, ordered chronologically)
+- `WateringReminderCall` future call
 
-**Models:** Plant, CareLog, PlantPhoto.
+## Screens
+- **Login (`SignInScreen`)**: Email/password sign-in card.
+- **Plants (`PlantHomeScreen`)**: Add Plant form and plant list with Water button.
 
-**Endpoints:** PlantEndpoint.
+## Models
+- `Plant` (`ownerId`, `name`, `species`, `wateringIntervalDays`, `nextWateringAt`, `reminderDue`, `createdAt`)
+- `CareLog` (`plantId`, `ownerId`, `action`, `note`, `loggedAt`)
+- `PlantPhoto` (`plantId`, `ownerId`, `mimeType`, `bytesBase64`, `caption`, `takenAt`)
 
-**Serverpod used:** Auth, ORM, file uploads, future calls.
+## Endpoints
+- `PlantEndpoint`: `addPlant`, `listPlants`, `waterPlant`, `addPhoto`, `listPhotoTimeline`
 
-## Build phases
-1. Scaffold with Serverpod (see ../SETUP.md) and run the sample app.
-2. Auth/roles and core models + migration.
-3. Core feature flow end to end.
-4. Edge cases, permissions, and polish with the shared design rules.
-5. Acceptance tests below, README update with verified vs unverified, CREDITS.md.
+## How to Run
+```powershell
+cd plant_care
+dart pub get
+cd plant_care_server
+serverpod generate
+serverpod create-migration
+cd ..
+serverpod start
+```
 
-## Acceptance tests
-watering resets due date; overdue first; timeline ordered.
+## Verified vs UNVERIFIED
+- **Verified:**
+  - None locally (authored as clean Serverpod + Flutter source without installing `serverpod_cli` or Pub packages on the host PC).
+- **UNVERIFIED:**
+  - `serverpod generate`, `serverpod create-migration`, `dart test` in `plant_care_server`, `flutter test` in `plant_care_flutter`, and live `serverpod start`.
 
-## Rules (same for every project)
-- Free and local first: no Serverpod Cloud, no paid services or API keys without explicit approval.
-- Build in small phases; run and verify after each phase; label anything untested UNVERIFIED.
-- Design: flat simple colours only (white #FFFFFF, ink #1A1A1A, light grey #F2F2F2, grey text #6B7280, border #E5E7EB, accent deep green #166534; red only for danger, amber only for warnings).
-- Anti AI-slop UI: no gradients, glassmorphism, neon glow, purple-blue schemes, floating blobs, generic heroes, fake stats, lorem ipsum, AI illustrations, or emoji icons. Real Pexels photos with credits in CREDITS.md; Material Symbols or Lucide icons; Pinterest is a moodboard only, never copy its images.
-- No personal data in code, seed data, or README. Generic placeholders only.
-- The server enforces all permissions. Never trust the client.
-- Setup: see ../SETUP.md. Scaffold inside this folder only when starting the build; this README is the spec.
+## Known Limits
+- Out of scope for v1: weather-based watering adjustments and shared household gardens.
