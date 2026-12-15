@@ -1,33 +1,49 @@
-# 16. Timetable Planner (`timetable_planner`)
+# timetable_planner
 
-**Status:** Spec only — not scaffolded yet. Independent mini project; build after projects 1-15, in order.
+A weekly class and work timetable planner with clash detection, today view, and server-scheduled reminders built with Flutter and Serverpod (free, local-only setup).
 
-**Idea:** Weekly timetable with clash detection and reminders.
+## Idea
+Manage recurring weekly timetable entries on your own Serverpod server, detect overlapping time slots automatically, view today's schedule, and schedule single-fire reminders before classes.
 
-## MVP
-recurring entries, overlap warning, today view, reminder job.
+## Features
+- Email/password authentication (`serverpod_auth_idp_server` / `serverpod_auth_idp_flutter`)
+- Recurring weekly entries by day of week and start/end time
+- Server-side overlap/clash detection (rejects clashes by default or flags them when allowed)
+- Today view and full weekly schedule view
+- One-time class reminder future call (`ClassReminderCall`)
+- Strict per-user `ownerId` isolation on every endpoint
 
-**Models:** Timetable, TimetableEntry.
+## Screens
+- **Login (`SignInScreen`)**: Email/password sign-in card.
+- **Today (`TimetableHomeScreen` - Today tab)**: Classes for the current day with clean empty state.
+- **Week (`TimetableHomeScreen` - Week tab)**: Full sorted weekly timetable with delete actions.
+- **Add Class (`TimetableHomeScreen` - Add Class tab)**: Create entry form with amber overlap warning banner.
+- **Reminders (`TimetableHomeScreen` - Reminders tab)**: Fired reminder log.
 
-**Endpoints:** TimetableEndpoint.
+## Models
+- `Timetable` (`ownerId`, `title`, `semesterLabel`, `createdAt`, `updatedAt`)
+- `TimetableEntry` (`timetableId`, `ownerId`, `subject`, `location`, `dayOfWeek`, `startMinutes`, `endMinutes`, `reminderMinutesBefore`, `reminderSentAt`, `createdAt`)
+- `TimetableEntryResult` (`entry`, `hasOverlap`, `overlappingSubjects`)
 
-**Serverpod used:** Auth, ORM, future calls.
+## Endpoints
+- `TimetableEndpoint`: `getOrCreateDefaultTimetable`, `addEntry`, `listWeek`, `listToday`, `deleteEntry`, `listDueReminders`
 
-## Build phases
-1. Scaffold with Serverpod (see ../SETUP.md) and run the sample app.
-2. Auth/roles and core models + migration.
-3. Core feature flow end to end.
-4. Edge cases, permissions, and polish with the shared design rules.
-5. Acceptance tests below, README update with verified vs unverified, CREDITS.md.
+## How to Run
+```powershell
+cd timetable_planner
+dart pub get
+cd timetable_planner_server
+serverpod generate
+serverpod create-migration
+cd ..
+serverpod start
+```
 
-## Acceptance tests
-overlaps flagged; today view correct; reminder fires once.
+## Verified vs UNVERIFIED
+- **Verified:**
+  - None locally (authored as clean Serverpod + Flutter source without installing `serverpod_cli` or Pub packages on the host PC).
+- **UNVERIFIED:**
+  - `serverpod generate`, `serverpod create-migration`, `dart test` in `timetable_planner_server`, `flutter test` in `timetable_planner_flutter`, and live `serverpod start`.
 
-## Rules (same for every project)
-- Free and local first: no Serverpod Cloud, no paid services or API keys without explicit approval.
-- Build in small phases; run and verify after each phase; label anything untested UNVERIFIED.
-- Design: flat simple colours only (white #FFFFFF, ink #1A1A1A, light grey #F2F2F2, grey text #6B7280, border #E5E7EB, accent deep green #166534; red only for danger, amber only for warnings).
-- Anti AI-slop UI: no gradients, glassmorphism, neon glow, purple-blue schemes, floating blobs, generic heroes, fake stats, lorem ipsum, AI illustrations, or emoji icons. Real Pexels photos with credits in CREDITS.md; Material Symbols or Lucide icons; Pinterest is a moodboard only, never copy its images.
-- No personal data in code, seed data, or README. Generic placeholders only.
-- The server enforces all permissions. Never trust the client.
-- Setup: see ../SETUP.md. Scaffold inside this folder only when starting the build; this README is the spec.
+## Known Limits
+- Out of scope for v1: push notifications, calendar ICS export, and shared team timetables.

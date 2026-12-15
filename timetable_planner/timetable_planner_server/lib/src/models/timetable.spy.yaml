@@ -1,0 +1,11 @@
+class: Timetable
+table: timetable
+fields:
+  ownerId: UuidValue
+  title: String
+  semesterLabel: String
+  createdAt: DateTime
+  updatedAt: DateTime
+indexes:
+  timetable_owner_idx:
+    fields: ownerId

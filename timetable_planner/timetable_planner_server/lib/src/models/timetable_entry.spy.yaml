@@ -1,0 +1,18 @@
+class: TimetableEntry
+table: timetable_entry
+fields:
+  timetableId: int, relation(parent=timetable, onDelete=Cascade)
+  ownerId: UuidValue
+  subject: String
+  location: String
+  dayOfWeek: int
+  startMinutes: int
+  endMinutes: int
+  reminderMinutesBefore: int
+  reminderSentAt: DateTime?
+  createdAt: DateTime
+indexes:
+  timetable_entry_day_idx:
+    fields: timetableId, dayOfWeek, startMinutes
+  timetable_entry_owner_idx:
+    fields: ownerId

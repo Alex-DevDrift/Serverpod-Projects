@@ -1,0 +1,5 @@
+class: TimetableEntryResult
+fields:
+  entry: TimetableEntry
+  hasOverlap: bool
+  overlappingSubjects: List<String>
