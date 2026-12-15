@@ -1,33 +1,45 @@
-# 31. Code Snippet Vault (`snippet_vault`)
+# snippet_vault
 
-**Status:** Spec only — not scaffolded yet. Independent mini project; build after projects 1-15, in order.
+A private-by-default code snippet vault with language/tags, full-text search, copy button, favourites, and revocable read-only share links built with Flutter and Serverpod (free, local-only setup).
 
-**Idea:** Save and search code snippets with tags.
+## Idea
+Save code snippets with language and tags on your own Serverpod server, search across title/tags/code, copy to clipboard, and optionally generate or revoke read-only share tokens.
 
-## MVP
-snippet CRUD, language/tags, search, favourites, read-only share link.
+## Features
+- Email/password authentication (`serverpod_auth_idp_server` / `serverpod_auth_idp_flutter`)
+- Snippet CRUD (`SnippetEndpoint`) with owner-only edit/delete
+- Language and normalized tag storage (`Tag`)
+- Search across title, tags, and code
+- Favourites toggle and copy-to-clipboard button
+- Revocable read-only share links (`shareSnippet`, `unshareSnippet`, `getSharedSnippet`)
 
-**Models:** Snippet, Tag.
+## Screens
+- **Login (`SignInScreen`)**: Email/password sign-in card.
+- **Vault (`SnippetHomeScreen`)**: Save snippet card, search bar, and snippet list with copy action.
 
-**Endpoints:** SnippetEndpoint.
+## Models
+- `Snippet` (`ownerId`, `title`, `language`, `code`, `tagsCsv`, `isFavourite`, `shareToken`, `createdAt`, `updatedAt`)
+- `Tag` (`ownerId`, `name`)
 
-**Serverpod used:** Auth, ORM, caching.
+## Endpoints
+- `SnippetEndpoint`: `createSnippet`, `updateSnippet`, `listSnippets`, `toggleFavourite`, `shareSnippet`, `unshareSnippet`, `getSharedSnippet`
 
-## Build phases
-1. Scaffold with Serverpod (see ../SETUP.md) and run the sample app.
-2. Auth/roles and core models + migration.
-3. Core feature flow end to end.
-4. Edge cases, permissions, and polish with the shared design rules.
-5. Acceptance tests below, README update with verified vs unverified, CREDITS.md.
+## How to Run
+```powershell
+cd snippet_vault
+dart pub get
+cd snippet_vault_server
+serverpod generate
+serverpod create-migration
+cd ..
+serverpod start
+```
 
-## Acceptance tests
-search by title/tag/code; unshare kills link; owner-only edits.
+## Verified vs UNVERIFIED
+- **Verified:**
+  - None locally (authored as clean Serverpod + Flutter source without installing `serverpod_cli` or Pub packages on the host PC).
+- **UNVERIFIED:**
+  - `serverpod generate`, `serverpod create-migration`, `dart test` in `snippet_vault_server`, `flutter test` in `snippet_vault_flutter`, and live `serverpod start`.
 
-## Rules (same for every project)
-- Free and local first: no Serverpod Cloud, no paid services or API keys without explicit approval.
-- Build in small phases; run and verify after each phase; label anything untested UNVERIFIED.
-- Design: flat simple colours only (white #FFFFFF, ink #1A1A1A, light grey #F2F2F2, grey text #6B7280, border #E5E7EB, accent deep green #166534; red only for danger, amber only for warnings).
-- Anti AI-slop UI: no gradients, glassmorphism, neon glow, purple-blue schemes, floating blobs, generic heroes, fake stats, lorem ipsum, AI illustrations, or emoji icons. Real Pexels photos with credits in CREDITS.md; Material Symbols or Lucide icons; Pinterest is a moodboard only, never copy its images.
-- No personal data in code, seed data, or README. Generic placeholders only.
-- The server enforces all permissions. Never trust the client.
-- Setup: see ../SETUP.md. Scaffold inside this folder only when starting the build; this README is the spec.
+## Known Limits
+- Out of scope for v1: multi-file gists and syntax-highlighted editor themes.

@@ -1,0 +1,18 @@
+class: Snippet
+table: snippet
+fields:
+  ownerId: UuidValue
+  title: String
+  language: String
+  code: String
+  tagsCsv: String
+  isFavourite: bool
+  shareToken: String?
+  createdAt: DateTime
+  updatedAt: DateTime
+indexes:
+  snippet_owner_idx:
+    fields: ownerId, updatedAt
+  snippet_share_idx:
+    fields: shareToken
+    unique: true
