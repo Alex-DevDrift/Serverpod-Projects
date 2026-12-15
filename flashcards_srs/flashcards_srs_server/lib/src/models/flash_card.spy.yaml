@@ -1,0 +1,13 @@
+class: FlashCard
+table: flash_card
+fields:
+  deckId: int, relation(parent=deck, onDelete=Cascade)
+  ownerId: UuidValue
+  front: String
+  back: String
+  intervalDays: int
+  dueAt: DateTime
+  createdAt: DateTime
+indexes:
+  flash_card_due_idx:
+    fields: deckId, ownerId, dueAt

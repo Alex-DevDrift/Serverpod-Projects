@@ -1,33 +1,46 @@
-# 33. Flashcards SRS (`flashcards_srs`)
+# flashcards_srs
 
-**Status:** Spec only — not scaffolded yet. Independent mini project; build after projects 1-15, in order.
+A spaced-repetition flashcards app with decks, cards, due-only review sessions, SRS interval grading, and independent deck sharing by code built with Flutter and Serverpod (free, local-only setup).
 
-**Idea:** Flashcards with spaced repetition.
+## Idea
+Create flashcard decks, study only due cards, schedule next review intervals (`again`, `hard`, `good`, `easy`) on the server, and share decks by code so learners get an independent personal copy.
 
-## MVP
-decks/cards, study session grading, next-review scheduling, due count, share by code.
+## Features
+- Email/password authentication (`serverpod_auth_idp_server` / `serverpod_auth_idp_flutter`)
+- Deck and card management (`DeckEndpoint`)
+- Due-card filtering (`listDueCards`) and SRS interval grading (`gradeCard`)
+- Review history logging (`Review`)
+- Share-code deck import creating an independent copy for the recipient
 
-**Models:** Deck, Card, Review.
+## Screens
+- **Login (`SignInScreen`)**: Email/password sign-in card.
+- **Decks & Study (`FlashcardsHomeScreen`)**: Deck creation/list, due-card study session with Show Answer + grading buttons, and Add Card form.
 
-**Endpoints:** DeckEndpoint, StudyEndpoint.
+## Models
+- `Deck` (`ownerId`, `title`, `shareCode`, `createdAt`)
+- `FlashCard` (`deckId`, `ownerId`, `front`, `back`, `intervalDays`, `dueAt`, `createdAt`)
+- `Review` (`cardId`, `ownerId`, `grade`, `nextIntervalDays`, `reviewedAt`)
 
-**Serverpod used:** Auth, ORM, scheduling logic.
+## Endpoints
+- `DeckEndpoint`: `createDeck`, `listDecks`, `addCard`, `shareDeck`, `importDeckByCode`
+- `StudyEndpoint`: `listDueCards`, `gradeCard`
 
-## Build phases
-1. Scaffold with Serverpod (see ../SETUP.md) and run the sample app.
-2. Auth/roles and core models + migration.
-3. Core feature flow end to end.
-4. Edge cases, permissions, and polish with the shared design rules.
-5. Acceptance tests below, README update with verified vs unverified, CREDITS.md.
+## How to Run
+```powershell
+cd flashcards_srs
+dart pub get
+cd flashcards_srs_server
+serverpod generate
+serverpod create-migration
+cd ..
+serverpod start
+```
 
-## Acceptance tests
-grading moves due date correctly; due list only due cards; shared copy independent.
+## Verified vs UNVERIFIED
+- **Verified:**
+  - None locally (authored as clean Serverpod + Flutter source without installing `serverpod_cli` or Pub packages on the host PC).
+- **UNVERIFIED:**
+  - `serverpod generate`, `serverpod create-migration`, `dart test` in `flashcards_srs_server`, `flutter test` in `flashcards_srs_flutter`, and live `serverpod start`.
 
-## Rules (same for every project)
-- Free and local first: no Serverpod Cloud, no paid services or API keys without explicit approval.
-- Build in small phases; run and verify after each phase; label anything untested UNVERIFIED.
-- Design: flat simple colours only (white #FFFFFF, ink #1A1A1A, light grey #F2F2F2, grey text #6B7280, border #E5E7EB, accent deep green #166534; red only for danger, amber only for warnings).
-- Anti AI-slop UI: no gradients, glassmorphism, neon glow, purple-blue schemes, floating blobs, generic heroes, fake stats, lorem ipsum, AI illustrations, or emoji icons. Real Pexels photos with credits in CREDITS.md; Material Symbols or Lucide icons; Pinterest is a moodboard only, never copy its images.
-- No personal data in code, seed data, or README. Generic placeholders only.
-- The server enforces all permissions. Never trust the client.
-- Setup: see ../SETUP.md. Scaffold inside this folder only when starting the build; this README is the spec.
+## Known Limits
+- Out of scope for v1: audio pronunciation clips and LaTeX rendering.

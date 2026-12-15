@@ -1,0 +1,11 @@
+name: _
+publish_to: none
+
+environment:
+  sdk: '^3.12.2'
+
+workspace:
+  - flashcards_srs_client
+  - flashcards_srs_server
+  - flashcards_srs_flutter
+

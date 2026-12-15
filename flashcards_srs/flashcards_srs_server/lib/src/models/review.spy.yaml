@@ -1,0 +1,11 @@
+class: Review
+table: review
+fields:
+  cardId: int, relation(parent=flash_card, onDelete=Cascade)
+  ownerId: UuidValue
+  grade: String
+  nextIntervalDays: int
+  reviewedAt: DateTime
+indexes:
+  review_owner_idx:
+    fields: ownerId, reviewedAt

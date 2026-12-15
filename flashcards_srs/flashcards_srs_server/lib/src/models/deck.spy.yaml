@@ -1,0 +1,13 @@
+class: Deck
+table: deck
+fields:
+  ownerId: UuidValue
+  title: String
+  shareCode: String?
+  createdAt: DateTime
+indexes:
+  deck_owner_idx:
+    fields: ownerId, createdAt
+  deck_share_idx:
+    fields: shareCode
+    unique: true
