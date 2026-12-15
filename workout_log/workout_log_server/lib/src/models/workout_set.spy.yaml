@@ -1,0 +1,16 @@
+class: WorkoutSet
+table: workout_set
+fields:
+  workoutId: int, relation(parent=workout, onDelete=Cascade)
+  exerciseId: int, relation(parent=exercise, onDelete=Cascade)
+  ownerId: UuidValue
+  exerciseName: String
+  reps: int
+  weightKg: double
+  isPersonalRecord: bool
+  createdAt: DateTime
+indexes:
+  workout_set_workout_idx:
+    fields: workoutId
+  workout_set_owner_idx:
+    fields: ownerId

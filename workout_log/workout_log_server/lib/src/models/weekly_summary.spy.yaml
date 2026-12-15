@@ -1,0 +1,7 @@
+class: WeeklySummary
+fields:
+  workoutCount: int
+  totalSets: int
+  totalVolumeKg: double
+  personalRecordsCount: int
+  currentStreakDays: int

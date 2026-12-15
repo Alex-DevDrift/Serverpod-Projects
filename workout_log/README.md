@@ -1,33 +1,46 @@
-# 21. Workout Log (`workout_log`)
+# workout_log
 
-**Status:** Spec only — not scaffolded yet. Independent mini project; build after projects 1-15, in order.
+A workout tracker for logging exercises, sets, reps, and weights with personal record detection and weekly volume summaries built with Flutter and Serverpod (free, local-only setup).
 
-**Idea:** Workout logging with personal records and weekly volume.
+## Idea
+Log strength and fitness workouts on your own Serverpod server, automatically detect new personal records only when a lift strictly beats the previous best weight, and track 7-day volume and streaks.
 
-## MVP
-templates, sets/reps/weight, PR detection, weekly summary, streaks.
+## Features
+- Email/password authentication (`serverpod_auth_idp_server` / `serverpod_auth_idp_flutter`)
+- Exercise library and workout session logging
+- Server-enforced PR detection (`weightKg > bestWeightKg`)
+- Weekly volume, set count, PR count, and day streak summary
+- Strict per-user `ownerId` isolation
 
-**Models:** Exercise, Workout, WorkoutSet.
+## Screens
+- **Login (`SignInScreen`)**: Email/password sign-in card.
+- **Workout Home (`WorkoutHomeScreen`)**: 7-day summary card, quick set logger with PR banner, and exercise PR list.
 
-**Endpoints:** WorkoutEndpoint.
+## Models
+- `Exercise` (`ownerId`, `name`, `muscleGroup`, `bestWeightKg`, `createdAt`)
+- `Workout` (`ownerId`, `title`, `performedAt`, `totalVolumeKg`, `createdAt`)
+- `WorkoutSet` (`workoutId`, `exerciseId`, `ownerId`, `exerciseName`, `reps`, `weightKg`, `isPersonalRecord`, `createdAt`)
+- `WeeklySummary` (`workoutCount`, `totalSets`, `totalVolumeKg`, `personalRecordsCount`, `currentStreakDays`)
 
-**Serverpod used:** Auth, ORM, caching.
+## Endpoints
+- `WorkoutEndpoint`: `createExercise`, `listExercises`, `startWorkout`, `logSet`, `listWorkouts`, `weeklySummary`
 
-## Build phases
-1. Scaffold with Serverpod (see ../SETUP.md) and run the sample app.
-2. Auth/roles and core models + migration.
-3. Core feature flow end to end.
-4. Edge cases, permissions, and polish with the shared design rules.
-5. Acceptance tests below, README update with verified vs unverified, CREDITS.md.
+## How to Run
+```powershell
+cd workout_log
+dart pub get
+cd workout_log_server
+serverpod generate
+serverpod create-migration
+cd ..
+serverpod start
+```
 
-## Acceptance tests
-PR only when beaten; weekly totals match logs; owner-only data.
+## Verified vs UNVERIFIED
+- **Verified:**
+  - None locally (authored as clean Serverpod + Flutter source without installing `serverpod_cli` or Pub packages on the host PC).
+- **UNVERIFIED:**
+  - `serverpod generate`, `serverpod create-migration`, `dart test` in `workout_log_server`, `flutter test` in `workout_log_flutter`, and live `serverpod start`.
 
-## Rules (same for every project)
-- Free and local first: no Serverpod Cloud, no paid services or API keys without explicit approval.
-- Build in small phases; run and verify after each phase; label anything untested UNVERIFIED.
-- Design: flat simple colours only (white #FFFFFF, ink #1A1A1A, light grey #F2F2F2, grey text #6B7280, border #E5E7EB, accent deep green #166534; red only for danger, amber only for warnings).
-- Anti AI-slop UI: no gradients, glassmorphism, neon glow, purple-blue schemes, floating blobs, generic heroes, fake stats, lorem ipsum, AI illustrations, or emoji icons. Real Pexels photos with credits in CREDITS.md; Material Symbols or Lucide icons; Pinterest is a moodboard only, never copy its images.
-- No personal data in code, seed data, or README. Generic placeholders only.
-- The server enforces all permissions. Never trust the client.
-- Setup: see ../SETUP.md. Scaffold inside this folder only when starting the build; this README is the spec.
+## Known Limits
+- Out of scope for v1: rest timers, plate calculators, and social leaderboards.

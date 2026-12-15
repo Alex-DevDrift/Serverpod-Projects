@@ -1,0 +1,11 @@
+class: Workout
+table: workout
+fields:
+  ownerId: UuidValue
+  title: String
+  performedAt: DateTime
+  totalVolumeKg: double
+  createdAt: DateTime
+indexes:
+  workout_owner_idx:
+    fields: ownerId, performedAt

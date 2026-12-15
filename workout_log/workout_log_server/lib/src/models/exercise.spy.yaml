@@ -1,0 +1,11 @@
+class: Exercise
+table: exercise
+fields:
+  ownerId: UuidValue
+  name: String
+  muscleGroup: String
+  bestWeightKg: double
+  createdAt: DateTime
+indexes:
+  exercise_owner_idx:
+    fields: ownerId, name
