@@ -1,0 +1,17 @@
+class: RoomBooking
+table: room_booking
+fields:
+  roomId: int, relation(parent=room, onDelete=Cascade)
+  userId: UuidValue
+  roomName: String
+  purpose: String
+  startAt: DateTime
+  endAt: DateTime
+  status: String
+  reminderSentAt: DateTime?
+  createdAt: DateTime
+indexes:
+  room_booking_slot_idx:
+    fields: roomId, startAt, endAt
+  room_booking_user_idx:
+    fields: userId, startAt

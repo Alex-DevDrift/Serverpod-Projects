@@ -1,0 +1,10 @@
+class: RoomMember
+table: room_member
+fields:
+  authUserId: UuidValue
+  role: String
+  createdAt: DateTime
+indexes:
+  room_member_auth_idx:
+    fields: authUserId
+    unique: true

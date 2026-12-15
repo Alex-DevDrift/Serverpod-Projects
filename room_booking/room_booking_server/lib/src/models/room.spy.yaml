@@ -1,0 +1,11 @@
+class: Room
+table: room
+fields:
+  name: String
+  capacity: int
+  requiresApproval: bool
+  createdAt: DateTime
+indexes:
+  room_name_idx:
+    fields: name
+    unique: true

@@ -1,33 +1,45 @@
-# 28. Room Booking (`room_booking`)
+# room_booking
 
-**Status:** Spec only — not scaffolded yet. Independent mini project; build after projects 1-15, in order.
+A study and meeting room booking app with capacity display, transactional clash prevention, approval workflow for restricted rooms, and single-fire reminders built with Flutter and Serverpod (free, local-only setup).
 
-**Idea:** Meeting/study room booking with approval flow.
+## Idea
+Browse rooms with capacities, book time slots with transactional overlap checks, require approver sign-off for restricted rooms, and trigger one-time reminders before approved bookings.
 
-## MVP
-rooms, availability, book/cancel, approval for restricted rooms, reminders.
+## Features
+- Email/password authentication (`serverpod_auth_idp_server` / `serverpod_auth_idp_flutter`)
+- Open vs approval-required rooms (`Room.requiresApproval`)
+- Transactional overlap check preventing double-booked approved slots
+- Approver-only approval endpoint (`approveBooking`)
+- Single-fire `RoomReminderCall` future call
 
-**Models:** Room, RoomBooking.
+## Screens
+- **Login (`SignInScreen`)**: Email/password sign-in card.
+- **Rooms & Bookings (`RoomHomeScreen`)**: Room list with Book 1h actions and My Bookings list with Cancel button.
 
-**Endpoints:** RoomEndpoint.
+## Models
+- `Room` (`name`, `capacity`, `requiresApproval`, `createdAt`)
+- `RoomBooking` (`roomId`, `userId`, `roomName`, `purpose`, `startAt`, `endAt`, `status`, `reminderSentAt`, `createdAt`)
+- `RoomMember` (`authUserId`, `role`, `createdAt`)
 
-**Serverpod used:** Auth, ORM transactions, future calls.
+## Endpoints
+- `RoomEndpoint`: `ensureMember`, `listRooms`, `bookRoom`, `approveBooking`, `cancelBooking`, `myBookings`
 
-## Build phases
-1. Scaffold with Serverpod (see ../SETUP.md) and run the sample app.
-2. Auth/roles and core models + migration.
-3. Core feature flow end to end.
-4. Edge cases, permissions, and polish with the shared design rules.
-5. Acceptance tests below, README update with verified vs unverified, CREDITS.md.
+## How to Run
+```powershell
+cd room_booking
+dart pub get
+cd room_booking_server
+serverpod generate
+serverpod create-migration
+cd ..
+serverpod start
+```
 
-## Acceptance tests
-no overlapping approved bookings; reminder fires once.
+## Verified vs UNVERIFIED
+- **Verified:**
+  - None locally (authored as clean Serverpod + Flutter source without installing `serverpod_cli` or Pub packages on the host PC).
+- **UNVERIFIED:**
+  - `serverpod generate`, `serverpod create-migration`, `dart test` in `room_booking_server`, `flutter test` in `room_booking_flutter`, and live `serverpod start`.
 
-## Rules (same for every project)
-- Free and local first: no Serverpod Cloud, no paid services or API keys without explicit approval.
-- Build in small phases; run and verify after each phase; label anything untested UNVERIFIED.
-- Design: flat simple colours only (white #FFFFFF, ink #1A1A1A, light grey #F2F2F2, grey text #6B7280, border #E5E7EB, accent deep green #166534; red only for danger, amber only for warnings).
-- Anti AI-slop UI: no gradients, glassmorphism, neon glow, purple-blue schemes, floating blobs, generic heroes, fake stats, lorem ipsum, AI illustrations, or emoji icons. Real Pexels photos with credits in CREDITS.md; Material Symbols or Lucide icons; Pinterest is a moodboard only, never copy its images.
-- No personal data in code, seed data, or README. Generic placeholders only.
-- The server enforces all permissions. Never trust the client.
-- Setup: see ../SETUP.md. Scaffold inside this folder only when starting the build; this README is the spec.
+## Known Limits
+- Out of scope for v1: recurring room series and external calendar sync.
