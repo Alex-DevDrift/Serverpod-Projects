@@ -1,0 +1,11 @@
+class: Trip
+table: trip
+fields:
+  routeId: int, relation(parent=shuttle_route, onDelete=Cascade)
+  routeName: String
+  departureTime: String
+  destinationStop: String
+  createdAt: DateTime
+indexes:
+  trip_route_idx:
+    fields: routeId, departureTime

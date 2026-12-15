@@ -1,0 +1,10 @@
+class: ShuttleOperator
+table: shuttle_operator
+fields:
+  authUserId: UuidValue
+  role: String
+  createdAt: DateTime
+indexes:
+  shuttle_operator_auth_idx:
+    fields: authUserId
+    unique: true

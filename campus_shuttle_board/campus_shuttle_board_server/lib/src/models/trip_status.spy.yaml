@@ -1,0 +1,14 @@
+class: TripStatus
+table: trip_status
+fields:
+  tripId: int, relation(parent=trip, onDelete=Cascade)
+  status: String
+  delayMinutes: int
+  note: String
+  updatedById: UuidValue
+  updatedAt: DateTime
+  expiresAt: DateTime
+indexes:
+  trip_status_trip_idx:
+    fields: tripId
+    unique: true

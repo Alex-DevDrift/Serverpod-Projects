@@ -1,33 +1,48 @@
-# 26. Campus Shuttle Board (`campus_shuttle_board`)
+# campus_shuttle_board
 
-**Status:** Spec only — not scaffolded yet. Independent mini project; build after projects 1-15, in order.
+A campus shuttle schedule and live status board with routes, stops, departure timings, operator-only delay/cancel updates, and expiring status notices built with Flutter and Serverpod (free, local-only setup).
 
-**Idea:** Shuttle schedule with manual live status.
+## Idea
+Publish campus shuttle routes, stops, and timetables on a Serverpod server, stream live delay/cancellation notices to riders, enforce operator-only updates, and automatically expire stale status notices.
 
-## MVP
-routes/stops, timetable, delay/cancel status, live board, favourites.
+## Features
+- Email/password authentication (`serverpod_auth_idp_server` / `serverpod_auth_idp_flutter`)
+- Operator vs rider roles (`ShuttleOperator`)
+- Routes, ordered stops, and scheduled trips
+- Live status updates (`on_time`, `delayed`, `cancelled`) via `watchBoard` stream
+- Automatic expiry of stale `TripStatus` notices after `expiresAt`
 
-**Models:** Route, Stop, Trip, TripStatus.
+## Screens
+- **Login (`SignInScreen`)**: Email/password sign-in card.
+- **Shuttle Board (`ShuttleHomeScreen`)**: Live departures list with status labels and operator delay control.
 
-**Endpoints:** ShuttleEndpoint + board stream.
+## Models
+- `ShuttleRoute` (`code`, `name`, `isFavourite`, `createdAt`)
+- `ShuttleStop` (`routeId`, `name`, `stopOrder`)
+- `Trip` (`routeId`, `routeName`, `departureTime`, `destinationStop`, `createdAt`)
+- `TripStatus` (`tripId`, `status`, `delayMinutes`, `note`, `updatedById`, `updatedAt`, `expiresAt`)
+- `ShuttleOperator` (`authUserId`, `role`, `createdAt`)
+- `ShuttleBoardRow` (DTO)
 
-**Serverpod used:** Real-time streams, ORM, caching.
+## Endpoints
+- `ShuttleEndpoint`: `ensureUser`, `createRoute`, `createTrip`, `updateTripStatus`, `listBoard`, `watchBoard` (stream)
 
-## Build phases
-1. Scaffold with Serverpod (see ../SETUP.md) and run the sample app.
-2. Auth/roles and core models + migration.
-3. Core feature flow end to end.
-4. Edge cases, permissions, and polish with the shared design rules.
-5. Acceptance tests below, README update with verified vs unverified, CREDITS.md.
+## How to Run
+```powershell
+cd campus_shuttle_board
+dart pub get
+cd campus_shuttle_board_server
+serverpod generate
+serverpod create-migration
+cd ..
+serverpod start
+```
 
-## Acceptance tests
-status live instantly; operator-only updates; stale status expires.
+## Verified vs UNVERIFIED
+- **Verified:**
+  - None locally (authored as clean Serverpod + Flutter source without installing `serverpod_cli` or Pub packages on the host PC).
+- **UNVERIFIED:**
+  - `serverpod generate`, `serverpod create-migration`, `dart test` in `campus_shuttle_board_server`, `flutter test` in `campus_shuttle_board_flutter`, and live `serverpod start`.
 
-## Rules (same for every project)
-- Free and local first: no Serverpod Cloud, no paid services or API keys without explicit approval.
-- Build in small phases; run and verify after each phase; label anything untested UNVERIFIED.
-- Design: flat simple colours only (white #FFFFFF, ink #1A1A1A, light grey #F2F2F2, grey text #6B7280, border #E5E7EB, accent deep green #166534; red only for danger, amber only for warnings).
-- Anti AI-slop UI: no gradients, glassmorphism, neon glow, purple-blue schemes, floating blobs, generic heroes, fake stats, lorem ipsum, AI illustrations, or emoji icons. Real Pexels photos with credits in CREDITS.md; Material Symbols or Lucide icons; Pinterest is a moodboard only, never copy its images.
-- No personal data in code, seed data, or README. Generic placeholders only.
-- The server enforces all permissions. Never trust the client.
-- Setup: see ../SETUP.md. Scaffold inside this folder only when starting the build; this README is the spec.
+## Known Limits
+- Out of scope for v1: live GPS vehicle tracking and seat reservations.

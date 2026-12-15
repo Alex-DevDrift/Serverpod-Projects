@@ -1,0 +1,11 @@
+class: ShuttleRoute
+table: shuttle_route
+fields:
+  code: String
+  name: String
+  isFavourite: bool
+  createdAt: DateTime
+indexes:
+  shuttle_route_code_idx:
+    fields: code
+    unique: true

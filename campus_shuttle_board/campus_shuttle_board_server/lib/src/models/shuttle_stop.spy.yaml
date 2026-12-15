@@ -1,0 +1,9 @@
+class: ShuttleStop
+table: shuttle_stop
+fields:
+  routeId: int, relation(parent=shuttle_route, onDelete=Cascade)
+  name: String
+  stopOrder: int
+indexes:
+  shuttle_stop_route_idx:
+    fields: routeId, stopOrder

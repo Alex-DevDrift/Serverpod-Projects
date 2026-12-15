@@ -1,0 +1,4 @@
+class: ShuttleBoardRow
+fields:
+  trip: Trip
+  status: TripStatus?

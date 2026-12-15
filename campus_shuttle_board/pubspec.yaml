@@ -1,0 +1,11 @@
+name: _
+publish_to: none
+
+environment:
+  sdk: '^3.12.2'
+
+workspace:
+  - campus_shuttle_board_client
+  - campus_shuttle_board_server
+  - campus_shuttle_board_flutter
+
