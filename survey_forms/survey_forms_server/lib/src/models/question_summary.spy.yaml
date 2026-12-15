@@ -1,0 +1,5 @@
+class: QuestionSummary
+fields:
+  questionId: int
+  prompt: String
+  countsJson: String

@@ -1,0 +1,10 @@
+class: SurveyQuestion
+table: survey_question
+fields:
+  formId: int, relation(parent=survey_form, onDelete=Cascade)
+  orderIndex: int
+  prompt: String
+  optionsJson: String
+indexes:
+  survey_question_form_idx:
+    fields: formId, orderIndex

@@ -1,0 +1,9 @@
+class: SurveyAnswer
+table: survey_answer
+fields:
+  responseId: int, relation(parent=survey_response, onDelete=Cascade)
+  questionId: int, relation(parent=survey_question, onDelete=Cascade)
+  value: String
+indexes:
+  survey_answer_q_idx:
+    fields: questionId

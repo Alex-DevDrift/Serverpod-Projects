@@ -1,0 +1,8 @@
+class: SurveyResponse
+table: survey_response
+fields:
+  formId: int, relation(parent=survey_form, onDelete=Cascade)
+  submittedAt: DateTime
+indexes:
+  survey_response_form_idx:
+    fields: formId, submittedAt

@@ -1,0 +1,14 @@
+class: SurveyForm
+table: survey_form
+fields:
+  ownerId: UuidValue
+  title: String
+  shareCode: String
+  isOpen: bool
+  createdAt: DateTime
+indexes:
+  survey_form_code_idx:
+    fields: shareCode
+    unique: true
+  survey_form_owner_idx:
+    fields: ownerId
