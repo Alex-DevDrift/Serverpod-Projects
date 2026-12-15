@@ -1,0 +1,13 @@
+class: Answer
+table: answer
+fields:
+  roomId: int, relation(parent=room, onDelete=Cascade)
+  questionId: int, relation(parent=question, onDelete=Cascade)
+  playerId: int, relation(parent=player, onDelete=Cascade)
+  selectedIndex: int
+  pointsAwarded: int
+  answeredAt: DateTime
+indexes:
+  answer_unique_idx:
+    fields: questionId, playerId
+    unique: true

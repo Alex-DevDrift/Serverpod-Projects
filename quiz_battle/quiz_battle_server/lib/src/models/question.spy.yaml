@@ -1,0 +1,12 @@
+class: Question
+table: question
+fields:
+  roomId: int, relation(parent=room, onDelete=Cascade)
+  orderIndex: int
+  prompt: String
+  optionsJson: String
+  correctIndex: int
+  timeLimitSeconds: int
+indexes:
+  question_room_order_idx:
+    fields: roomId, orderIndex

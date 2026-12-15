@@ -1,0 +1,4 @@
+class: RoomCreateResult
+fields:
+  room: Room
+  hostToken: String

@@ -1,0 +1,14 @@
+class: Room
+table: room
+fields:
+  code: String
+  title: String
+  hostToken: String
+  status: String
+  currentQuestionIndex: int
+  questionDeadlineAt: DateTime?
+  createdAt: DateTime
+indexes:
+  room_code_idx:
+    fields: code
+    unique: true

@@ -1,0 +1,14 @@
+class: Score
+table: score
+fields:
+  roomId: int, relation(parent=room, onDelete=Cascade)
+  playerId: int, relation(parent=player, onDelete=Cascade)
+  nickname: String
+  totalPoints: int
+  updatedAt: DateTime
+indexes:
+  score_room_points_idx:
+    fields: roomId, totalPoints
+  score_player_unique_idx:
+    fields: roomId, playerId
+    unique: true

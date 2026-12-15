@@ -1,0 +1,5 @@
+class: PlayerJoinResult
+fields:
+  room: Room
+  player: Player
+  playerToken: String

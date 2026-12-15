@@ -1,0 +1,11 @@
+name: _
+publish_to: none
+
+environment:
+  sdk: '^3.12.2'
+
+workspace:
+  - quiz_battle_client
+  - quiz_battle_server
+  - quiz_battle_flutter
+
