@@ -1,33 +1,44 @@
-# 32. Bookmark Manager (`bookmark_manager`)
+# bookmark_manager
 
-**Status:** Spec only — not scaffolded yet. Independent mini project; build after projects 1-15, in order.
+A personal bookmark manager with collections, tags, search, favourites, and dead-link checking built with Flutter and Serverpod (free, local-only setup).
 
-**Idea:** Save links with tags and dead-link checks.
+## Idea
+Save `http`/`https` links with titles, collections, and tags on your own Serverpod server, run scheduled or on-demand HTTP status checks to flag 404/broken links, and search your private bookmark library.
 
-## MVP
-save URL/title/tags, search/filter, favourites, scheduled dead-link check.
+## Features
+- Email/password authentication (`serverpod_auth_idp_server` / `serverpod_auth_idp_flutter`)
+- Strict `http://` / `https://` URL validation
+- Collections and normalized tags (`Tag`)
+- Scheduled `DeadLinkCheckCall` future call + on-demand `checkLinkNow`
+- Search, favourites, and per-user `ownerId` isolation
 
-**Models:** Bookmark, Tag.
+## Screens
+- **Login (`SignInScreen`)**: Email/password sign-in card.
+- **Bookmarks (`BookmarkHomeScreen`)**: Save link form and bookmark list with dead-link status and Check button.
 
-**Endpoints:** BookmarkEndpoint.
+## Models
+- `Bookmark` (`ownerId`, `url`, `title`, `collection`, `tagsCsv`, `isFavourite`, `isDead`, `lastStatusCode`, `lastCheckedAt`, `createdAt`)
+- `Tag` (`ownerId`, `name`)
 
-**Serverpod used:** Auth, ORM, future calls.
+## Endpoints
+- `BookmarkEndpoint`: `saveBookmark`, `checkLinkNow`, `listBookmarks`, `toggleFavourite`, `deleteBookmark`
 
-## Build phases
-1. Scaffold with Serverpod (see ../SETUP.md) and run the sample app.
-2. Auth/roles and core models + migration.
-3. Core feature flow end to end.
-4. Edge cases, permissions, and polish with the shared design rules.
-5. Acceptance tests below, README update with verified vs unverified, CREDITS.md.
+## How to Run
+```powershell
+cd bookmark_manager
+dart pub get
+cd bookmark_manager_server
+serverpod generate
+serverpod create-migration
+cd ..
+serverpod start
+```
 
-## Acceptance tests
-http/https only; 404s marked dead; owner-only bookmarks.
+## Verified vs UNVERIFIED
+- **Verified:**
+  - None locally (authored as clean Serverpod + Flutter source without installing `serverpod_cli` or Pub packages on the host PC).
+- **UNVERIFIED:**
+  - `serverpod generate`, `serverpod create-migration`, `dart test` in `bookmark_manager_server`, `flutter test` in `bookmark_manager_flutter`, and live `serverpod start`.
 
-## Rules (same for every project)
-- Free and local first: no Serverpod Cloud, no paid services or API keys without explicit approval.
-- Build in small phases; run and verify after each phase; label anything untested UNVERIFIED.
-- Design: flat simple colours only (white #FFFFFF, ink #1A1A1A, light grey #F2F2F2, grey text #6B7280, border #E5E7EB, accent deep green #166534; red only for danger, amber only for warnings).
-- Anti AI-slop UI: no gradients, glassmorphism, neon glow, purple-blue schemes, floating blobs, generic heroes, fake stats, lorem ipsum, AI illustrations, or emoji icons. Real Pexels photos with credits in CREDITS.md; Material Symbols or Lucide icons; Pinterest is a moodboard only, never copy its images.
-- No personal data in code, seed data, or README. Generic placeholders only.
-- The server enforces all permissions. Never trust the client.
-- Setup: see ../SETUP.md. Scaffold inside this folder only when starting the build; this README is the spec.
+## Known Limits
+- Out of scope for v1: browser extension sync and archived page snapshots.
