@@ -39,3 +39,8 @@ repo; scaffold code only for the one project you are actively building.
 - Stop Codespaces when idle; do not leave them running.
 - No paid APIs/keys without explicit approval. Project 15 (AI notes search)
   stays optional/local-first for this reason.
+
+
+## Local service passwords (security fix, 2026-12-16)
+
+Docker Compose files no longer contain hard-coded Postgres/Redis passwords. Copy `.env.example` to `.env`, set new random local-only values, and never commit `.env` or `config/passwords.yaml` (both are gitignored). Any password previously committed must be treated as compromised and never reused, especially in production.

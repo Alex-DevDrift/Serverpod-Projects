@@ -7,7 +7,7 @@ services:
     environment:
       POSTGRES_USER: postgres
       POSTGRES_DB: helpdesk_tickets
-      POSTGRES_PASSWORD: "OMw3OI1oBJOpJwLbLXpyJG-jxwqec7bn"
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in your local .env (see root .env.example)}
     volumes:
       - helpdesk_tickets_data:/var/lib/postgresql/data
 
@@ -15,7 +15,7 @@ services:
     image: redis:6.2.6
     ports:
       - "8091:6379"
-    command: redis-server --requirepass "e48Usv3XBewaryU2ln_IkFdrO22TEjCX"
+    command: redis-server --requirepass "${REDIS_PASSWORD:?Set REDIS_PASSWORD in your local .env (see root .env.example)}"
     environment:
       - REDIS_REPLICATION_MODE=master
 
@@ -27,7 +27,7 @@ services:
     environment:
       POSTGRES_USER: postgres
       POSTGRES_DB: helpdesk_tickets_test
-      POSTGRES_PASSWORD: "3lDyvoj3gEZVuD9inS0PloxtALVW5PFc"
+      POSTGRES_PASSWORD: ${POSTGRES_TEST_PASSWORD:?Set POSTGRES_TEST_PASSWORD in your local .env (see root .env.example)}
     volumes:
       - helpdesk_tickets_test_data:/var/lib/postgresql/data
 
@@ -35,7 +35,7 @@ services:
     image: redis:6.2.6
     ports:
       - "9091:6379"
-    command: redis-server --requirepass "hX3M61-YK8KC_OIR0EaoA9X-5TgzXgVc"
+    command: redis-server --requirepass "${REDIS_TEST_PASSWORD:?Set REDIS_TEST_PASSWORD in your local .env (see root .env.example)}"
     environment:
       - REDIS_REPLICATION_MODE=master
 

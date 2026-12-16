@@ -7,7 +7,7 @@ services:
     environment:
       POSTGRES_USER: postgres
       POSTGRES_DB: live_poll
-      POSTGRES_PASSWORD: "mbST53ZyXiJ7ljkzc3WoZMe7dntSa9br"
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in your local .env (see root .env.example)}
     volumes:
       - live_poll_data:/var/lib/postgresql/data
 
@@ -15,7 +15,7 @@ services:
     image: redis:6.2.6
     ports:
       - "8091:6379"
-    command: redis-server --requirepass "iHsf8pRnFYEO8TH6SwpDbAKMroEdBIYZ"
+    command: redis-server --requirepass "${REDIS_PASSWORD:?Set REDIS_PASSWORD in your local .env (see root .env.example)}"
     environment:
       - REDIS_REPLICATION_MODE=master
 
@@ -27,7 +27,7 @@ services:
     environment:
       POSTGRES_USER: postgres
       POSTGRES_DB: live_poll_test
-      POSTGRES_PASSWORD: "kFQkzN7W3FmZgfWSMlf_o0wUinE0XveL"
+      POSTGRES_PASSWORD: ${POSTGRES_TEST_PASSWORD:?Set POSTGRES_TEST_PASSWORD in your local .env (see root .env.example)}
     volumes:
       - live_poll_test_data:/var/lib/postgresql/data
 
@@ -35,7 +35,7 @@ services:
     image: redis:6.2.6
     ports:
       - "9091:6379"
-    command: redis-server --requirepass "d5rKDL1vjf0DgemRGmLML6Ya80CGKDJp"
+    command: redis-server --requirepass "${REDIS_TEST_PASSWORD:?Set REDIS_TEST_PASSWORD in your local .env (see root .env.example)}"
     environment:
       - REDIS_REPLICATION_MODE=master
 

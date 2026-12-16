@@ -7,7 +7,7 @@ services:
     environment:
       POSTGRES_USER: postgres
       POSTGRES_DB: library_lending
-      POSTGRES_PASSWORD: "8ln8gjbEGxf4pViwJRNWn0kZm46HsD_R"
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in your local .env (see root .env.example)}
     volumes:
       - library_lending_data:/var/lib/postgresql/data
 
@@ -15,7 +15,7 @@ services:
     image: redis:6.2.6
     ports:
       - "8091:6379"
-    command: redis-server --requirepass "rpbEDJDTmF0fWhBOxIlelk4oiLGBTyAG"
+    command: redis-server --requirepass "${REDIS_PASSWORD:?Set REDIS_PASSWORD in your local .env (see root .env.example)}"
     environment:
       - REDIS_REPLICATION_MODE=master
 
@@ -27,7 +27,7 @@ services:
     environment:
       POSTGRES_USER: postgres
       POSTGRES_DB: library_lending_test
-      POSTGRES_PASSWORD: "67xA2Eb6r8-X4SszqnDQ0PdPCPxk2rNT"
+      POSTGRES_PASSWORD: ${POSTGRES_TEST_PASSWORD:?Set POSTGRES_TEST_PASSWORD in your local .env (see root .env.example)}
     volumes:
       - library_lending_test_data:/var/lib/postgresql/data
 
@@ -35,7 +35,7 @@ services:
     image: redis:6.2.6
     ports:
       - "9091:6379"
-    command: redis-server --requirepass "gyE-fTZbXlHH_OUuH6ezdDSyAD9NMdG6"
+    command: redis-server --requirepass "${REDIS_TEST_PASSWORD:?Set REDIS_TEST_PASSWORD in your local .env (see root .env.example)}"
     environment:
       - REDIS_REPLICATION_MODE=master
 

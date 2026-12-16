@@ -9,3 +9,6 @@
 .vscode/
 .DS_Store
 Thumbs.db
+.env
+**/config/passwords.yaml
+**/config/firebase_service_account_key.json

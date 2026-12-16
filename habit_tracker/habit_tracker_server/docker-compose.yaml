@@ -7,7 +7,7 @@ services:
     environment:
       POSTGRES_USER: postgres
       POSTGRES_DB: habit_tracker
-      POSTGRES_PASSWORD: "VkReuduamr88wxzYl7xX0MiI2JGx3T9L"
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in your local .env (see root .env.example)}
     volumes:
       - habit_tracker_data:/var/lib/postgresql/data
 
@@ -15,7 +15,7 @@ services:
     image: redis:6.2.6
     ports:
       - "8091:6379"
-    command: redis-server --requirepass "YbHZEyn9WnKs5HBymz1Yna2zhQBQwalG"
+    command: redis-server --requirepass "${REDIS_PASSWORD:?Set REDIS_PASSWORD in your local .env (see root .env.example)}"
     environment:
       - REDIS_REPLICATION_MODE=master
 
@@ -27,7 +27,7 @@ services:
     environment:
       POSTGRES_USER: postgres
       POSTGRES_DB: habit_tracker_test
-      POSTGRES_PASSWORD: "mi1E0G7TatykvCLWLN5M-ucVPKyDaW69"
+      POSTGRES_PASSWORD: ${POSTGRES_TEST_PASSWORD:?Set POSTGRES_TEST_PASSWORD in your local .env (see root .env.example)}
     volumes:
       - habit_tracker_test_data:/var/lib/postgresql/data
 
@@ -35,7 +35,7 @@ services:
     image: redis:6.2.6
     ports:
       - "9091:6379"
-    command: redis-server --requirepass "je89DEttKhYSlvQguU4-cvC8WUBCj7sa"
+    command: redis-server --requirepass "${REDIS_TEST_PASSWORD:?Set REDIS_TEST_PASSWORD in your local .env (see root .env.example)}"
     environment:
       - REDIS_REPLICATION_MODE=master
 

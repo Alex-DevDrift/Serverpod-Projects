@@ -7,7 +7,7 @@ services:
     environment:
       POSTGRES_USER: postgres
       POSTGRES_DB: club_events
-      POSTGRES_PASSWORD: "qXvhgw7jFmKLFgLkgQsx9oaLKl6Ogqpr"
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in your local .env (see root .env.example)}
     volumes:
       - club_events_data:/var/lib/postgresql/data
 
@@ -15,7 +15,7 @@ services:
     image: redis:6.2.6
     ports:
       - "8091:6379"
-    command: redis-server --requirepass "Hh6CqPIoTDJe8aNX384pneM5-HBa7Z7-"
+    command: redis-server --requirepass "${REDIS_PASSWORD:?Set REDIS_PASSWORD in your local .env (see root .env.example)}"
     environment:
       - REDIS_REPLICATION_MODE=master
 
@@ -27,7 +27,7 @@ services:
     environment:
       POSTGRES_USER: postgres
       POSTGRES_DB: club_events_test
-      POSTGRES_PASSWORD: "wGhwpg4futSvCMUTO60Mgj2UdbCOmNfI"
+      POSTGRES_PASSWORD: ${POSTGRES_TEST_PASSWORD:?Set POSTGRES_TEST_PASSWORD in your local .env (see root .env.example)}
     volumes:
       - club_events_test_data:/var/lib/postgresql/data
 
@@ -35,7 +35,7 @@ services:
     image: redis:6.2.6
     ports:
       - "9091:6379"
-    command: redis-server --requirepass "pCT7LR_bs2EOr0X1JIJu0iftXGvbhAWX"
+    command: redis-server --requirepass "${REDIS_TEST_PASSWORD:?Set REDIS_TEST_PASSWORD in your local .env (see root .env.example)}"
     environment:
       - REDIS_REPLICATION_MODE=master
 
